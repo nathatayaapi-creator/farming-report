@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competitor Briefing · 14 Dec 05:37 ICT</title>
+<style>
+:root {
+  --bg:     #ffffff; --bg2: #f7f7f7; --bg3: #efefef;
+  --text:   #111111; --t2:  #555555; --t3:  #999999;
+  --border: #e4e4e4;
+  --red:    #dc2626; --red-bg: #fef2f2;
+  --amber:  #b45309; --amber-bg: #fffbeb;
+  --blue:   #1d4ed8; --blue-bg: #eff6ff;
+  --green:  #15803d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#1c1c1e; --bg2:#2c2c2e; --bg3:#3a3a3c;
+    --text:#f2f2f7; --t2:#aeaeb2; --t3:#636366;
+    --border:#38383a;
+    --red:#f87171; --red-bg:#3b1212;
+    --amber:#fbbf24; --amber-bg:#3b2a00;
+    --blue:#60a5fa; --blue-bg:#1e3a5f;
+    --green:#86efac;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+     background:var(--bg);color:var(--text);font-size:14px;line-height:1.55;}
+.wrap{max-width:980px;margin:0 auto;padding:2rem 1.25rem;}
+a{color:inherit;text-decoration:none;}
+a:hover{color:var(--blue);}
+
+/* Header */
+.hdr{display:flex;justify-content:space-between;align-items:baseline;
+     padding-bottom:1rem;border-bottom:1px solid var(--border);margin-bottom:1.75rem;}
+.hdr h1{font-size:17px;font-weight:600;}
+.hdr .meta{font-size:12px;color:var(--t3);text-align:right;}
+
+/* Metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:2rem;}
+.mc{background:var(--bg2);border-radius:10px;padding:14px 16px;}
+.mc .lbl{font-size:11px;color:var(--t3);margin-bottom:4px;}
+.mc .val{font-size:24px;font-weight:600;}
+.mc.red .val{color:var(--red);}
+.mc.amb .val{color:var(--amber);}
+
+/* Section */
+.sec{margin-bottom:2.25rem;}
+.sec-title{font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;
+           letter-spacing:.07em;margin-bottom:.9rem;display:flex;align-items:center;gap:6px;}
+
+/* Viral */
+.viral-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.viral-card{background:var(--bg2);border-radius:10px;padding:14px;
+            border-left:3px solid var(--red);}
+.viral-meta{font-size:11px;color:var(--t3);margin-bottom:5px;}
+.viral-title{font-size:13px;font-weight:500;margin-bottom:8px;
+             display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.viral-stats{display:flex;gap:12px;font-size:12px;color:var(--t2);}
+.views-num{font-size:15px;font-weight:700;color:var(--red);}
+
+/* Chart */
+.chart-wrap{height:200px;margin-bottom:1.25rem;}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.tbl th{text-align:left;padding:7px 10px;font-size:11px;font-weight:700;
+        color:var(--t3);border-bottom:1px solid var(--border);
+        text-transform:uppercase;letter-spacing:.05em;}
+.tbl td{padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.r{text-align:right;}
+.sub{font-size:11px;color:var(--t3);}
+
+/* Two columns */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.two-col>*{min-width:0;overflow:hidden;}
+
+/* News */
+.src-label{font-size:12px;font-weight:600;color:var(--t2);margin:10px 0 6px;}
+.news-list{display:flex;flex-direction:column;gap:4px;}
+.news-item{display:flex;flex-direction:column;gap:2px;
+           padding:8px 10px;background:var(--bg2);border-radius:8px;}
+.news-title{font-size:13px;word-break:break-word;overflow-wrap:break-word;line-height:1.45;}
+.news-title-th{font-size:11px;color:var(--t2);line-height:1.4;word-break:break-word;}
+.news-meta{font-size:11px;color:var(--t3);}
+
+/* Blacklist tags */
+.tag{display:inline-block;background:var(--amber-bg);color:var(--amber);
+     font-size:11px;padding:3px 9px;border-radius:99px;margin:3px 3px 3px 0;}
+.tag-box{padding:12px;background:var(--bg2);border-radius:10px;}
+
+/* Angle tips */
+.angle-box{display:flex;flex-direction:column;gap:4px;margin-top:0;}
+.angle-tip{font-size:12px;color:var(--t2);padding:7px 10px;
+           background:var(--blue-bg);border-radius:8px;line-height:1.4;}
+
+/* Per-channel */
+.ch-section{margin-bottom:1.25rem;}
+.ch-header{display:flex;justify-content:space-between;align-items:center;
+           padding:8px 12px;background:var(--bg2);border-radius:8px;
+           font-size:13px;font-weight:600;margin-bottom:6px;}
+
+/* Data range legend */
+.data-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.75rem;
+             padding:10px 14px;background:var(--bg2);border-radius:10px;}
+.dl-item{font-size:11px;color:var(--t2);}
+.dl-item strong{color:var(--text);}
+.dl-sep{color:var(--border);font-size:11px;align-self:center;}
+
+/* Errors */
+.err-box{background:var(--red-bg);border:1px solid #fca5a5;
+         border-radius:8px;padding:12px;}
+.err-item{font-size:12px;color:var(--red);padding:2px 0;}
+
+@media(max-width:640px){
+  .metrics{grid-template-columns:repeat(2,1fr);}
+  .viral-grid{grid-template-columns:1fr;}
+  .two-col{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">  <div><h1>📊 Competitor Briefing</h1>  <span class="meta" style="font-size:11px; color:var(--t3);">full_scan_20261214_050112</span></div>  <div class="meta"><strong style="font-size:13px;">Full Scan</strong><br>14 Dec 05:37 ICT ICT</div></div>
+
+<div class="data-legend">  <span class="dl-item">🗓️ <strong>Scrape ล่าสุด:</strong> 14 Dec 05:37 ICT ICT</span>  <span class="dl-sep">·</span>  <span class="dl-item">📡 <strong>Posts ครอบคลุม:</strong> 7 Dec – 13 Dec 2026</span>  <span class="dl-sep">·</span>  <span class="dl-item">🔥 <strong>Viral window:</strong> 24 ชม. ล่าสุด (ไม่มีข้อมูล)</span>  <span class="dl-sep">·</span>  <span class="dl-item">🔍 <strong>Deep Dive:</strong> 7 วันล่าสุด (7 Dec – 13 Dec 2026)</span>  <span class="dl-sep">·</span>  <span class="dl-item">🌐 <strong>EN News:</strong> 48 ชม. ล่าสุด (12 Dec – 13 Dec 2026)</span></div>
+
+<div class="metrics">  <div class="mc"><div class="lbl">Posts scraped (total)</div><div class="val">300</div></div>  <div class="mc red">    <div class="lbl">Viral Alerts <span style="font-size:10px;font-weight:400;">(24 ชม. ล่าสุด)</span></div>    <div class="val">0</div>    <div style="font-size:10px;color:var(--t3);margin-top:3px;">วิดีโอคู่แข่งที่กำลัง viral → ดู format แล้วทำต่างมุม</div>  </div>  <div class="mc"><div class="lbl">Channels</div><div class="val">11</div></div>  <div class="mc amb">    <div class="lbl">EN Headlines</div>    <div class="val">35</div>    <div style="font-size:10px;color:var(--t3);margin-top:3px;">MacRumors · 9to5Mac · AppleInsider — สัญญาณล่วงหน้าก่อน TH media 12-24h</div>  </div></div>
+
+<div class="sec">  <div class="sec-title">🔥 Viral Alerts — 24 ชม. ล่าสุด    <span style="font-size:10px; color:var(--red); font-weight:400;">วัดจาก 2 เกณฑ์: (1) views ≥ 100K ใน 48h และ/หรือ (2) views > 5× avg ของช่องนั้นใน 30 วัน — ผ่านอย่างน้อย 1 ข้อถือว่า viral</span></div>  <p style="font-size:12px;color:var(--t2);margin-bottom:10px;line-height:1.6;">    วิดีโอที่ algorithm กำลังปล่อย — <strong>ใช้ทำอะไร:</strong>     ดู hook · format · duration ที่ได้ผล แล้วสร้าง 3-5 วิดีโอใหม่ในมุมต่าง     (ไม่ copy ตรงๆ) · ส่งต่อ Viral Forensics Agent เพื่อถอด pattern อัตโนมัติ  </p>  <p style="color:#999; font-size:13px; padding:12px 0;">ยังไม่มี viral alerts ในรอบนี้ (threshold: 100K views)</p></div>
+
+<div class="sec">  <div class="sec-title">📊 Channel Performance — Thai Competitors</div>  <div class="chart-wrap"><canvas id="chChart"></canvas></div>  
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>Channel</th>
+        <th class="r">Avg views / eng</th>
+        <th class="r">Posts/day</th>
+        <th class="r">Avg ER%</th>
+        <th class="r">Viral (30d)</th>
+      </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td><span style="background:#111111; color:#ffffff; font-size:10px; padding:2px 8px; border-radius:99px; font-weight:600; letter-spacing:0.02em;">TikTok</span> &nbsp;<strong>ครูหนึ่งสอนดี</strong>
+          <br><span class="sub">@ครูหนึ่งสอนดี</span></td>
+      <td class="r">533K</td>
+      <td class="r">1.0</td>
+      <td class="r"><span style="color:#d97706;">4.4%</span></td>
+      <td class="r" style="font-weight:600; color:#dc2626;">18</td>
+    </tr>
+    <tr>
+      <td><span style="background:#111111; color:#ffffff; font-size:10px; padding:2px 8px; border-radius:99px; font-weight:600; letter-spacing:0.02em;">TikTok</span> &nbsp;<strong>Droidsans</strong>
+          <br><span class="sub">@Droidsans</span></td>
+      <td class="r">461K</td>
+      <td class="r">1.0</td>
+      <td class="r"><span style="color:#16a34a;">5.6%</span></td>
+      <td class="r" style="font-weight:600; color:#dc2626;">10</td>
+    </tr>
+    <tr>
+      <td><span style="background:#111111; color:#ffffff; font-size:10px; padding:2px 8px; border-radius:99px; font-weight:600; letter-spacing:0.02em;">TikTok</span> &nbsp;<strong>เอกวิทย์</strong>
+          <br><span class="sub">@พี่เอกวิทย์</span></td>
+      <td class="r">178K</td>
+      <td class="r">1.0</td>
+      <td class="r"><span style="color:#d97706;">2.5%</span></td>
+      <td class="r" style="font-weight:600; color:#dc2626;">20</td>
+    </tr>
+    <tr>
+      <td><span style="background:#111111; color:#ffffff; font-size:10px; padding:2px 8px; border-radius:99px; font-weight:600; letter-spacing:0.02em;">TikTok</span> &nbsp;<strong>อาตี๋รีวิว</strong>
+          <br><span class="sub">@อาตี๋รีวิว</span></td>
+      <td class="r">152K</td>
+      <td class="r">1.0</td>
+      <td class="r"><span style="color:#888888;">1.4%</span></td>
+      <td class="r" style="font-weight:600; color:#dc2626;">8</td>
+    </tr>
+    <tr>
+      <td><span style="background:#1877F2; color:#ffffff; font-size:10px; padding:2px 8px; border-radius:99px; font-weight:600; letter-spacing:0.02em;">Facebook</span> &nbsp;<strong>iPhone iOS Thailand</strong>
+          <br><span class="sub">@iPhone iOS Thailand</span></td>
+      <td class="r"><span title="Facebook ไม่เปิด views — แสดง avg engagement/post แทน">190 eng</span></td>
+      <td class="r">1.0</td>
+      <td class="r"><span style="color:var(--t3); font-size:11px;">N/A (no views)</span></td>
+      <td class="r" style="color:#bbb;">0</td>
+    </tr>
+    <tr>
+      <td><span style="background:#1877F2; color:#ffffff; font-size:10px; padding:2px 8px; border-radius:99px; font-weight:600; letter-spacing:0.02em;">Facebook</span> &nbsp;<strong>Spin9</strong>
+          <br><span class="sub">@spin9</span></td>
+      <td class="r"><span title="Facebook ไม่เปิด views — แสดง avg engagement/post แทน">237 eng</span></td>
+      <td class="r">1.0</td>
+      <td class="r"><span style="color:var(--t3); font-size:11px;">N/A (no views)</span></td>
+      <td class="r" style="color:#bbb;">0</td>
+    </tr>
+    <tr>
+      <td><span style="background:#1877F2; color:#ffffff; font-size:10px; padding:2px 8px; border-radius:99px; font-weight:600; letter-spacing:0.02em;">Facebook</span> &nbsp;<strong>iPhonemod (FB)</strong>
+          <br><span class="sub">@iMoD</span></td>
+      <td class="r"><span title="Facebook ไม่เปิด views — แสดง avg engagement/post แทน">1K eng</span></td>
+      <td class="r">1.0</td>
+      <td class="r"><span style="color:var(--t3); font-size:11px;">N/A (no views)</span></td>
+      <td class="r" style="color:#bbb;">0</td>
+    </tr></tbody>
+  </table></div>
+
+<div class="two-col sec">  <div>    <div class="sec-title">🌐 EN News Headlines      <span style="font-size:10px;color:var(--t3);font-weight:400;">MacRumors · 9to5Mac · AppleInsider</span>    </div>    <p style="font-size:11px;color:var(--t3);margin-bottom:8px;line-height:1.5;">      ข่าว Apple จากอเมริกา — มาก่อน TH media 12-24h · ใช้เป็น content source สำหรับ cluster_rumor + cluster_business    </p>    <p class="src-label">MacRumors</p><div class="news-list">
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/13/beats-360-black-friday-back/" target="_blank" class="news-title">Missed Beats 360 on Black Friday? The $100 Discount Is Back</a>
+        <span class="news-title-th">พลาดส่วนลด Beats 360 วันแบล็กเฟรดี? ส่วนลด 100 ดอลลาร์กลับมาแล้ว</span>
+        <span class="news-meta">13 Dec 06:01 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/13/apple-watch-se-3-starting-at-179/" target="_blank" class="news-title">Apple Watch SE 3 Available at Black Friday Pricing, Starting at $179</a>
+        <span class="news-title-th">Apple Watch SE 3 กลับมาขายราคานักช้อปแบล็กเฟรดี เริ่มต้น 179 ดอลลาร์</span>
+        <span class="news-meta">13 Dec 05:55 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/13/new-macs-next-year-report/" target="_blank" class="news-title">Apple Aims to Release These New Macs Next Year</a>
+        <span class="news-title-th">Apple เล็งเปิดตัว Mac รุ่นใหม่เหล่านี้ในปีหน้า</span>
+        <span class="news-meta">13 Dec 05:50 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/13/new-apple-products-by-march-report/" target="_blank" class="news-title">Apple Reportedly Plans to Release These New Products by March</a>
+        <span class="news-title-th">ลือ Apple วางแผนเปิดตัวผลิตภัณฑ์ใหม่เหล่านี้ภายในเดือนมีนาคม</span>
+        <span class="news-meta">13 Dec 05:24 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/13/iphone-major-overhaul-next-year-rumor/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">iPhone Pro and Pro Max Rumored to Receive 'Major Overhaul' Next Year</a>
+        <span class="news-title-th">ลือ iPhone Pro และ Pro Max จะได้รับการ 'ยกเครื่องครั้งใหญ่' ปีหน้า</span>
+        <span class="news-meta">13 Dec 05:20 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/13/two-new-apple-pencils-in-2027-rumor/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Two New Apple Pencils Expected Alongside Three New iPads Next Year</a>
+        <span class="news-title-th">คาดเปิดตัว Apple Pencil สองรุ่นใหม่พร้อม iPad สามรุ่นใหม่ปีหน้า</span>
+        <span class="news-meta">13 Dec 05:11 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/13/apple-watch-full-redesign-watchos-28-rumors/" target="_blank" class="news-title">Apple Watch May Receive 'Full Redesign' Alongside 'Major Changes' to watchOS 28 Next Year</a>
+        <span class="news-title-th">Apple Watch อาจถูก 'ดีไซน์ใหม่หมด' พร้อม 'ปรับเปลี่ยนครั้งใหญ่' ใน watchOS 28 ปีหน้า</span>
+        <span class="news-meta">13 Dec 04:54 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/13/ios-28-multitasking-revamp-rumor/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">iOS 28 Rumored to Revamp iPhone's Multitasking System</a>
+        <span class="news-title-th">ลือ iOS 28 เตรียมยกเครื่องระบบมัลติทาสก์ของ iPhone</span>
+        <span class="news-meta">13 Dec 04:26 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/12/airpods-5-wireless-104-low-price/" target="_blank" class="news-title">AirPods 5 With Wireless Charging Case Hits $104 Low Price on Amazon [Update: Gone]</a>
+        <span class="news-title-th">AirPods 5 พร้อมเคสชาร์จไร้สายลดราคาเหลือ 104 ดอลลาร์บน Amazon [อัปเดต: สินค้าหมดแล้ว]</span>
+        <span class="news-meta">12 Dec 05:58 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/12/paypal-pay-later-via-apple-pay/" target="_blank" class="news-title">Apple Pay Now Lets You 'Pay Later' With PayPal</a>
+        <span class="news-title-th">Apple Pay รองรับการ 'ซื้อก่อนจ่ายทีหลัง' ผ่าน PayPal แล้ว</span>
+        <span class="news-meta">12 Dec 05:55 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/12/top-stories-ios-27-3-next-week/" target="_blank" class="news-title">Top Stories: iOS 27.3 Next Week, Apple's Early 2027 Release Plans, and More</a>
+        <span class="news-title-th">ข่าวเด่น: iOS 27.3 สัปดาห์หน้า, แผนเปิดตัวต้นปี 2027 ของ Apple และอื่น ๆ</span>
+        <span class="news-meta">12 Dec 03:00 ET</span>
+      </div></div><p class="src-label">9to5Mac</p><div class="news-list">
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/13/9to5mac-overtime-094-a-proof-of-concept/" target="_blank" class="news-title">9to5Mac Overtime 094: A proof of concept</a>
+        <span class="news-title-th">9to5Mac Overtime 094: แนวคิดเชิงพิสูจน์</span>
+        <span class="news-meta">13 Dec 10:41 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/13/ios-28-could-revamp-iphone-multitasking-per-report/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">iOS 28 could revamp iPhone multitasking, per report</a>
+        <span class="news-title-th">รายงานระบุ iOS 28 อาจยกเครื่องระบบมัลติทาสก์ของ iPhone</span>
+        <span class="news-meta">13 Dec 04:25 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/13/apple-watch-redesign-and-watchos-overhaul-rethink-next-year/" target="_blank" class="news-title">Apple planning multiple Apple Watch redesigns, watchOS ‘rethink’ in 2027: report</a>
+        <span class="news-title-th">รายงานเผย Apple วางแผนดีไซน์ Apple Watch ใหม่หลายรุ่น และปรับโฉม watchOS ครั้งใหญ่ในปี 2027</span>
+        <span class="news-meta">13 Dec 04:24 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/13/twelve-south-holiday-deals-carplay-adapter-magsafe-chargers/" target="_blank" class="news-title">Twelve South 2026 holiday deals up to 60% off: Airfly Drive CarPlay adapter, MagSafe chargers, more</a>
+        <span class="news-title-th">ดีลช่วงวันหยุด Twelve South 2026 ลดสูงสุด 60%: อแดปเตอร์ CarPlay Airfly Drive, ที่ชาร์จ MagSafe และอื่น ๆ</span>
+        <span class="news-meta">13 Dec 01:58 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/12/baseus-picogo-air-magsafe-battery-bank-for-iphone-duo/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Hands-on: Baseus PicoGo Air is a purpose-built 5K MagSafe battery for iPhone Duo</a>
+        <span class="news-title-th">สัมผัสแรก: Baseus PicoGo Air แบตเตอรี่ MagSafe 5K สำหรับ iPhone Duo โดยเฉพาะ</span>
+        <span class="news-meta">12 Dec 10:33 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/12/indie-app-spotlight-tunelapse-creates-perfectly-tuned-playlists-for-your-commute/" target="_blank" class="news-title">Indie App Spotlight: ‘Tunelapse’ creates perfectly tuned playlists for your commute</a>
+        <span class="news-title-th">แนะนำแอปอินดี้: ‘Tunelapse’ สร้างเพลย์ลิสต์เพลงที่ลงตัวสำหรับการเดินทาง</span>
+        <span class="news-meta">12 Dec 09:30 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/12/heres-what-holds-back-gaming-on-apple-tv/" target="_blank" class="news-title">Here’s why Apple TV gaming isn’t more prominent, despite the powerful hardware</a>
+        <span class="news-title-th">เหตุผลที่การเล่นเกมบน Apple TV ยังไม่บูม ทั้งที่มีฮาร์ดแวร์ทรงพลัง</span>
+        <span class="news-meta">12 Dec 09:01 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/12/iphone-duo-kickstand-solution-with-magsafe/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Here’s how I’m solving the iPhone Duo kickstand problem, without any bulk</a>
+        <span class="news-title-th">วิธีแก้ปัญหาขาตั้ง iPhone Duo แบบไม่เทอะทะ</span>
+        <span class="news-meta">12 Dec 07:50 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/12/paypal-pay-later-apple-pay/" target="_blank" class="news-title">Apple Pay gets another way to buy now and pay later</a>
+        <span class="news-title-th">Apple Pay เพิ่มทางเลือกใหม่ในการซื้อก่อนจ่ายทีหลัง</span>
+        <span class="news-meta">12 Dec 06:03 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/12/matic-home-robot-spring-2027/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Matic made the iPhone of robot vacuums, and now it’s giving us a look at what’s next</a>
+        <span class="news-title-th">Matic สร้างหุ่นยนต์ดูดฝุ่นระดับ iPhone และเผยโฉมทิศทางต่อไป</span>
+        <span class="news-meta">12 Dec 05:33 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/12/new-apple-watch-apps-december-2026/" target="_blank" class="news-title">Apple Watch keeps getting smarter with three December app launches</a>
+        <span class="news-title-th">Apple Watch ฉลาดขึ้นด้วยการเปิดตัว 3 แอปใหม่ในเดือนธันวาคม</span>
+        <span class="news-meta">12 Dec 05:02 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/12/carplay-now-has-two-different-claude-apps/" target="_blank" class="news-title">CarPlay now has two different Claude apps</a>
+        <span class="news-title-th">CarPlay มีแอป Claude สองเวอร์ชันแล้ว</span>
+        <span class="news-meta">12 Dec 04:27 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/12/ai-is-coming-to-apple-device-management-the-same-way-it-came-to-everything-else/" target="_blank" class="news-title">Apple @ Work: AI is coming to Apple device management the same way it came to everything else</a>
+        <span class="news-title-th">Apple @ Work: AI กำลังเข้ามาสู่การจัดการอุปกรณ์ Apple เช่นเดียวกับวงการอื่น ๆ</span>
+        <span class="news-meta">12 Dec 03:19 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/12/apple-holiday-weekend-deals-airpods-macbook/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Apple holiday weekend deals: AirPods Pro 3 $100 off, Silver (RED) $130 off, MacBook $400+ off, more from $15</a>
+        <span class="news-title-th">ดีลวันหยุด Apple: AirPods Pro 3 ลด 100 ดอลลาร์, Silver (RED) ลด 130 ดอลลาร์, MacBook ลดกว่า 400 ดอลลาร์ และอื่น ๆ เริ่มต้น 15 ดอลลาร์</span>
+        <span class="news-meta">12 Dec 01:56 ET</span>
+      </div></div><p class="src-label">AppleInsider</p><div class="news-list">
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/13/apples-m4-ipad-air-dips-to-599-save-150-with-delivery-by-christmas?utm_source=rss" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Apple's M4 iPad Air dips to $599, save $150 with delivery by Christmas</a>
+        <span class="news-title-th">iPad Air ชิป M4 ของ Apple ลดเหลือ 599 ดอลลาร์ ประหยัด 150 ดอลลาร์ จัดส่งทันก่อนวันคริสต์มาส</span>
+        <span class="news-meta">13 Dec 07:44 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/13/apples-early-2027-launches-will-include-iphones-macbook-neo?utm_source=rss" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Apple's early 2027 launches will include iPhones, MacBook Neo</a>
+        <span class="news-title-th">การเปิดตัวช่วงต้นปี 2027 ของ Apple จะมีทั้ง iPhone และ MacBook Neo</span>
+        <span class="news-meta">13 Dec 07:09 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/13/entire-apple-watch-range-expected-to-have-a-major-2027-overhaul?utm_source=rss" target="_blank" class="news-title">Entire Apple Watch range expected to have a major 2027 overhaul</a>
+        <span class="news-title-th">คาด Apple Watch ทุกรุ่นจะได้รับการยกเครื่องครั้งใหญ่ในปี 2027</span>
+        <span class="news-meta">13 Dec 05:34 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/13/apples-move-to-more-powerful-private-cloud-compute-infrastructure-continues-in-2027?utm_source=rss" target="_blank" class="news-title">Apple's move to more powerful Private Cloud Compute infrastructure continues in 2027</a>
+        <span class="news-title-th">Apple เดินหน้ายกระดับโครงสร้างพื้นฐาน Private Cloud Compute ให้ทรงพลังยิ่งขึ้นในปี 2027</span>
+        <span class="news-meta">13 Dec 05:16 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/13/more-multitasking-changes-expected-for-ios-28-macos-28?utm_source=rss" target="_blank" class="news-title">More multitasking changes expected for iOS 28, macOS 28</a>
+        <span class="news-title-th">คาดมีการเปลี่ยนแปลงระบบมัลติทาสก์เพิ่มเติมใน iOS 28 และ macOS 28</span>
+        <span class="news-meta">13 Dec 04:37 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/13/apple-watch-se-3-drops-to-179-marking-return-of-black-friday-price?utm_source=rss" target="_blank" class="news-title">Apple Watch SE 3 drops to $179, marking return of Black Friday price</a>
+        <span class="news-title-th">Apple Watch SE 3 ลดเหลือ 179 ดอลลาร์ สัญญาณการกลับมาของราคาแบล็กเฟรดี</span>
+        <span class="news-meta">13 Dec 03:41 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/13/ex-apple-towson-employees-prepare-to-open-their-own-repair-store?utm_source=rss" target="_blank" class="news-title">Ex-Apple Towson employees prepare to open their own repair store</a>
+        <span class="news-title-th">อดีตพนักงาน Apple Store สาขา Towson เตรียมเปิดร้านซ่อมของตัวเอง</span>
+        <span class="news-meta">13 Dec 02:45 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/13/crime-blotter-125-iphones-stolen-in-india-and-viral-video?utm_source=rss" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Crime blotter: 125 iPhones stolen in India and viral video</a>
+        <span class="news-title-th">บันทึกอาชญากรรม: iPhone 125 เครื่องถูกขโมยในอินเดียและคลิปไวรัล</span>
+        <span class="news-meta">13 Dec 01:24 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/12/paypal-pay-later-rolling-out-to-apple-pay-as-extra-checkout-options?utm_source=rss" target="_blank" class="news-title">PayPal Pay Later rolling out to Apple Pay as extra checkout options</a>
+        <span class="news-title-th">PayPal Pay Later รองรับการใช้งานบน Apple Pay เพิ่มทางเลือกในการชำระเงิน</span>
+        <span class="news-meta">12 Dec 07:35 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/12/save-up-to-120-on-airpods-5-airpods-pro-3-airpods-max-2?utm_source=rss" target="_blank" class="news-title">Save up to $120 on AirPods 5, AirPods Pro 3 & AirPods Max 2</a>
+        <span class="news-title-th">ประหยัดสูงสุด 120 ดอลลาร์สำหรับ AirPods 5, AirPods Pro 3 และ AirPods Max 2</span>
+        <span class="news-meta">11 Dec 19:11 ET</span>
+      </div></div>  </div>  <div>    <div class="sec-title">🇹🇭 TH News Latest      <span style="font-size:10px;color:var(--t3);font-weight:400;">iMod · iPhone iOS Thailand · Spin9 · iPhonemod</span>    </div>    <p style="font-size:11px;color:var(--t3);margin-bottom:8px;line-height:1.5;">      ข่าว Apple ภาษาไทย — ดูว่า TH media cover อะไรแล้วบ้าง ก่อนทำ script    </p>    <p class="src-label">iMod</p><div class="news-list">
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/android-flagship-late-2026-expensive-ram-galaxy-poco-vivo-oppo-xiaomi.html" target="_blank" class="news-title">เรือธง Android ปลายปี 2026 ช่วง RAM แพง Galaxy S25 Ultra, POCO F9 Ultra, vivo, OPPO, Xiaomi</a>
+        
+        <span class="news-meta">13 Dec 15:48 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/oppo-find-x10-pro-max-review-200mp-triple-camera.html" target="_blank" class="news-title">รีวิว OPPO Find X10 Pro Max กล้อง 200MP 3 ตัว รุ่นแรกของโลก ทดสอบภาพและวิดีโอ 8K</a>
+        
+        <span class="news-meta">13 Dec 15:44 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/bixby-thai-language-hands-on-vs-gemini.html" target="_blank" class="news-title">Bixby รองรับภาษาไทยแล้ว ลองสั่งงานแอประบบ แอปนอก และเทียบกับ Gemini ใช้งานได้จริงแค่ไหน</a>
+        
+        <span class="news-meta">13 Dec 15:42 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/review-oral-b-io6-electric-toothbrush.html" target="_blank" class="news-title">รีวิว Oral-B iO6 แปรงสีฟันไฟฟ้า หัวกลม 5 โหมด จอสี แรงกดแจ้งเตือนด้วยไฟ และแอปเชื่อมต่อ</a>
+        
+        <span class="news-meta">13 Dec 15:41 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/vivo-x500-pro-max-x500-pro-review.html" target="_blank" class="news-title">vivo X500 Pro Max และ X500 Pro ลองถ่ายภาพ วิดีโอ เลนส์ซูมเสริม ชิป Dimensity 9600 Pro</a>
+        
+        <span class="news-meta">13 Dec 15:40 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/galaxy-z-fold8-vs-s26-ultra-highlights-experience.html" target="_blank" class="news-title">Galaxy Z Fold8 และ Galaxy S26 Ultra จุดเด่นและประสบการณ์ใช้จริง รุ่นไหนเหมาะกับใคร</a>
+        
+        <span class="news-meta">13 Dec 15:38 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/coloros-17-oppo-find-x10-pro-max-preview-how-to.html" target="_blank" class="news-title">ColorOS 17 บน OPPO Find X10 Pro Max พาชมหน้าจอล็อก AI Photo Agent Snap Key และเลนส์ Hasselblad</a>
+        
+        <span class="news-meta">13 Dec 15:37 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/apple-record-revenue-iphone-duo-shortage-ipad-rumors-nov-7.html" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Apple รายได้สถิติใหม่ iPhone Duo ผลิตไม่ทันความต้องการ ลือ iPad ใหม่ 3 รุ่น ข่าว Apple 7 พ.ย.</a>
+        
+        <span class="news-meta">13 Dec 15:37 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/oppo-find-x10-pro-max-wuthering-waves-game-test.html" target="_blank" class="news-title">ทดสอบเล่นเกม Wuthering Waves บน OPPO Find X10 Pro Max เล่น 35 นาที แบตลด 8% เครื่องแค่อุ่น</a>
+        
+        <span class="news-meta">13 Dec 15:36 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/tecno-camon-slim-5g-review.html" target="_blank" class="news-title">TECNO CAMON Slim 5G บางเพียง 6.39 มม. กล้อง Sony LYTIA กันน้ำ IP69K แบต 6,000 mAh</a>
+        
+        <span class="news-meta">13 Dec 15:36 ICT</span>
+      </div></div><p class="src-label">iPhone iOS Thailand (FB)</p><div class="news-list">
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid0NoZJ9Y9GQWgJVuqocgd7d3tsghAWr8gCGC4eMTrkn3PbQ6CQTAf6m9uzhNpeRYeXl" target="_blank" class="news-title">🚨 iOS 27.3 เตรียมมาแล้วสัปดาห์หน้า! เปิด 3 ฟีเจอร์ใหม่ที่น่าลอง แอปสุขภาพโฉมใหม่ Siri AI สั่งงานได้ล</a>
+        
+        <span class="news-meta">♥ 64 · 13 Dec 19:22 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/2214995532727139/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">อยากเจอช่าง✅ #ซ่อมไอโฟนขอนแก่น #ร้านซ่อมไอโฟนขอนแก่น #MacUpStudio #ซ่อมจอขาว #iPhone13PM MacUp Studi</a>
+        
+        <span class="news-meta">♥ 7 · 12 Dec 08:00 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/1557503012935832/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">📱 ก่อนซื้อ iPhone มือ 2 แนะนำเช็กให้ครบ 6 จุดสำคัญก่อนจ่ายเงิน
+
+ใครกำลังเล็งไอโฟนมือสองอยู่ เซฟคลิปน</a>
+        
+        <span class="news-meta">♥ 61 · 10 Dec 18:52 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/2058302844854631/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">ใครไม่อยากโป๊ะให้คนอื่นเห็นรูปในเครื่อง รีบทำตามด่วนๆ!💥
+
+#Apple #iPhone #ios 
+#Appleupdate  #trick
+#</a>
+        
+        <span class="news-meta">♥ 56 · 10 Dec 15:11 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid0HCsm51KJN4vE9xA4dsTTrcK9qYXXCm42Z7JsTG9BirTcjaLuiB4EmvxLdYUhL5KKl" target="_blank" class="news-title">AirPods Pro 4 เตรียมอัปเกรดครั้งใหญ่! 
+
+Apple อาจกำลังซุ่มพัฒนา AirPods Pro 4 ที่มาพร้อมฟีเจอร์ใหม่ถ</a>
+        
+        <span class="news-meta">♥ 46 · 10 Dec 15:07 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid026mCJZnf4CHWbLRqetS7pF6BTk8gh4TPSsWN4Drf7nSLKgbkUeF8DACE7gUjJDZ3Sl" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">🚨📱iPhone 18 เจอปัญหาผลิตล่าช้าหลายครั้ง! ต้นทุน RAM พุ่ง แถมการตัดสินใจของซีอีโอคนใหม่ อาจกระทบกำหนด</a>
+        
+        <span class="news-meta">♥ 159 · 10 Dec 11:52 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/29373497462316682/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">iPhone 13 อาการแบตเตอรี่เสื่อม #ซ่อมไอโฟนขอนแก่น #ร้านซ่อมไอโฟนขอนแก่น #MacUpStudio #เปลี่ยนแบตไอโฟน</a>
+        
+        <span class="news-meta">♥ 29 · 10 Dec 08:00 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid027dehRRLw6wDGswmQCTTuUjuVWDB9MGcHovQx6VG6Uwn4wWLNWy7BEj4HDfLjhhiLl" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">📢แจ้งวันหยุดเทศกาลปีใหม่ iPhone iOS Thailand
+หยุดตั้งแต่วันที่ 28 ธันวาคม 2569 ถึง วันที่ 3 ม.ค. 257</a>
+        
+        <span class="news-meta">♥ 21 · 10 Dec 00:02 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid02PRpBmbpHCHdxctAEaw1KjNbc7WMReHrE5G6c3SLfBciU3kCAAWBFyZTpgUdbVQTxl" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">🚨 Apple เตรียมเปิดตัว iPad ใหม่ 3 รุ่นต้นปี 2027! รุ่นเริ่มต้นได้ชิป A19, iPad Air เปลี่ยนจอ OLED ส่</a>
+        
+        <span class="news-meta">♥ 69 · 09 Dec 17:47 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/1012652804725602/" target="_blank" class="news-title">เงินซื้อพี่ไม่ได้ ถ้าไม่มากพอ ! #ซ่อมมือถือกังสดาล #ซ่อมไอโฟนกังสดาล #เปิดการมองเห็น #macupstudio #ร</a>
+        
+        <span class="news-meta">♥ 39 · 09 Dec 15:23 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid08PZ6n7eVjqGGB1oQbZNjpvnvAQTdipAUCPT3tpthaogv5oZistU2EW3xKG7kJwy8l" target="_blank" class="news-title">ช็อคโลก! Microsoft ประกาศ AI สื่อสารกัน ด้วยภาษาตัวเอง ไม่ทำตามคำสั่งของมนุษย์ ปกปิดการกระทำ "เริ่มจ</a>
+        
+        <span class="news-meta">♥ 2K · 09 Dec 13:07 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid0RXUXgbVNq22F4HhaBbTRczPpGdwPVMm5LbmYKHQqXmtsdDgV7ciqUNaR8vhczKAvl" target="_blank" class="news-title">ด่วน ! Appleโดนแฮก
+บริการด้านออนไลน์ App Store, Apple Music, 
+Apple TV  ตอนนี้ขัดข้อง</a>
+        
+        <span class="news-meta">♥ 686 · 09 Dec 12:46 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/1014550717867390/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">🐠🫧สอนวิธีทำภาพมีปลาทองว่ายน่ารักๆ✨ 
+
+ #iPhone #Apple  #trendy #goldfish 
+#iphoneiosthailand</a>
+        
+        <span class="news-meta">♥ 28 · 09 Dec 12:16 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/1616751539865081/" target="_blank" class="news-title">ร้านผ่อนมือถือ สาขากังสดาล #ขอนแก่น #ผ่อนไอโฟนขอนแก่น #HoukandBankPlusขอนแก่น #houkandbankขอนแก่น #ร</a>
+        
+        <span class="news-meta">♥ 24 · 09 Dec 08:00 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid0BN77cL8QZXjDZGnBMLHR4sdeb2DM682na5cnFYtpLcqqa99B3Gj3VXCJijZxotwpl" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">🍎 iPhone 18 รุ่นธรรมดาเตรียมอัปเกรดครั้งใหญ่! ลือแบตเตอรี่เพิ่ม ชิป A20 2nm พร้อม RAM 9GB! 📱⚡
+
+แม้ A</a>
+        
+        <span class="news-meta">♥ 355 · 08 Dec 18:00 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid06JmWqCYroQ3mXW9EvPypm4qo9cyLYdHDEuRgoiRoDbGkCNHVfpF7N3gqLURvBikwl" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">🚨💻 Apple เร่งตรวจสอบปัญหาหน้าจอ MacBook Pro PROLED XDR! ผู้ใช้บางรายเจออาการปวดตา ปวดหัว และเวียนศีร</a>
+        
+        <span class="news-meta">♥ 25 · 08 Dec 12:49 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/1841044293823559/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">iPhone 13 Pro แบตขึ้นบริการ #ซ่อมไอโฟนขอนแก่น #ร้านซ่อมไอโฟนขอนแก่น #MacUpStudio #เปลี่ยนแบตไอโฟนขอน</a>
+        
+        <span class="news-meta">♥ 30 · 08 Dec 08:00 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/3409974465870121/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">📱 ใช้ iPhone ยังไงให้แบตเสื่อมช้าลง?
+ใครอยากถนอมแบตเตอรี่ให้อยู่กับเราไปนานๆ ต้องดูคลิปนี้! 
+แค่ปรับ</a>
+        
+        <span class="news-meta">♥ 315 · 07 Dec 17:46 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/1477545554509588/" target="_blank" class="news-title">ลดไปเลยทุกรุ่น 15% เมื่อเข้ามาเปลี่ยนแบต Houkandbank #ซ่อมมือถือกังสดาล #ซ่อมไอโฟนกังสดาล #เปิดการมอ</a>
+        
+        <span class="news-meta">♥ 29 · 06 Dec 17:16 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/2623028618219466/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">ฝาแฝดแรงเงา แบตจะหมดเหมือนกัน ของมุนินดับไปแล้ว แต่มุตายังใช้ต่อได้ชิลๆ??!
+
+#iPhone #ทริกประหยัดแบต </a>
+        
+        <span class="news-meta">♥ 39 · 06 Dec 11:18 ICT</span>
+      </div></div><p class="src-label">Spin9 (FB)</p><div class="news-list">
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/1476563095543752/" target="_blank" class="news-title">รีวิว BMW X5 โฉมใหม่ (G65) — ใหม่ทุกอย่าง ขับดีจริง เปิดราคาไม่เกิน 5.5 ล้าน
+
+คลิปนี้ผมพาไปทดลองขับค</a>
+        
+        <span class="news-meta">♥ 113 · 12 Dec 08:30 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid0JPndctZ6AdYDoj4avMbXpVE1L8TGVz613t1gdKgioV5gBPqNBFqzEnksDsVtr8xBl" target="_blank" class="news-title">เปิดตัว HUAWEI Pura X Max จอพับทรงกว้าง มีกล้องเทเลโฟโต้ เตรียมเข้าไทย 
+
+เปิดตัว HUAWEI Pura X Max ส</a>
+        
+        <span class="news-meta">♥ 350 · 11 Dec 17:30 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid0mn2gK42Pc2pXpbeDXawfU3ovFVP39osXPXiJy3XXn2L1pFZ1XxhDNmjnyVYbamoyl" target="_blank" class="news-title">LINE MAN Wongnai เข้าซื้อสตาร์ทอัพยุคบุกเบิก Health at Work เตรียมเปิดตัว LINE MAN Health 
+
+LINE MAN</a>
+        
+        <span class="news-meta">♥ 255 · 11 Dec 16:32 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid0yutZMia4dCBWidG9oRgi3Jdw2mucZvqHn5JyroVbvEenT88KHGM8ZuqgAkNdqK4fl" target="_blank" class="news-title">Nintendo Switch 2 ลายใหม่ ธีมเกม The Duskbloods 
+
+Nintendo ออกคอลเลกชั่นใหม่ยั่วใจนักสะสม Nintendo S</a>
+        
+        <span class="news-meta">♥ 454 · 11 Dec 14:00 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid075DWCT62okdV8Tcha5RK1xRfyJWwwDXydDsyZFsxjCSeLSVnNf8UPFTMDnSKUw4ul" target="_blank" class="news-title">ThaID ขึ้นแท่นแอปที่คนไทยโหลดมากที่สุดบน App Store ประจำปี 2026
+
+Apple เปิดรายชื่อแอปและเกมที่คนไทยด</a>
+        
+        <span class="news-meta">♥ 86 · 11 Dec 12:34 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid03DzRkCQhDhQDiGDDe973VNrxy3ENgdWS3AhRtA3Xs1XGrkVj9H8agNQWmwkhAXfEl" target="_blank" class="news-title">เข้าไทยแล้ว IdeaPad Vibe แล็ปท็อปหลากสี น้ำหนักเบา มีพอร์ตครอบคลุม เริ่มต้น  32,990 บาท
+
+Lenovo ไทยเ</a>
+        
+        <span class="news-meta">♥ 372 · 10 Dec 15:30 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid0e5oDcBpN8DHNtFqD2zMtGTxekFrZeExWpkpuhaiovfPEGBSeLRR5BLD2TJ9VvPRzl" target="_blank" class="news-title">เปิดตัว HUAWEI WATCH D3 นาฬิกาวัดความดัน ดีไซน์เพรียวบาง สวยขึ้น 
+
+แม้ HUAWEI WATCH D2 จะโดดเด่นเรื่</a>
+        
+        <span class="news-meta">♥ 56 · 10 Dec 13:45 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid0gtdVNN8LKohGkWukvtf9MR3RcgJsYsD6dDxLvkWKNVJrdVRwXVHKc1TSCgZZsFddl" target="_blank" class="news-title">กีฬา - AI - ปากท้อง ติดอันดับคำค้นหาของคนไทยปี 2026 พร้อมเปิดเผยคำค้นหาใน AI Mode เป็นครั้งแรก 
+.
+Go</a>
+        
+        <span class="news-meta">♥ 50 · 10 Dec 12:23 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid02CoDM26wdn5kRG5LvxUuhibsrZCQu5v7DzRQCrqh6HpbfCoFF2R6C1qWKZ1LDF4iLl" target="_blank" class="news-title">Insta360 เปิดตัว Snap Inspo อุปกรณ์เสริมช่วยเซลฟี่ มีไฟและขาตั้งในตัว
+
+Insta360 เปิดตัว Snap Inspo เ</a>
+        
+        <span class="news-meta">♥ 174 · 09 Dec 13:01 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/1647976933046578/" target="_blank" class="news-title">พาชม AVATR สุดล้ำที่ Motor Expo 2026 — พร้อมข้อเสนอพิเศษเฉพาะในงานนี้
+
+AVATR นำรถต้นแบบ Vision Xpect</a>
+        
+        <span class="news-meta">♥ 58 · 09 Dec 09:30 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/1430655982174903/" target="_blank" class="news-title">วัย 80+ ใช้ Tesla FSD ช่วยขับรถ
+
+มีเทรนด์น่าจับตาในสหรัฐฯ เมื่อ​ผู้สูงอายุวัย 80-90+ ปี หันมาใช้ Tes</a>
+        
+        <span class="news-meta">♥ 86 · 08 Dec 18:00 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid02b5w8iKNzjPNEvpT7Q9mtUM963tuNxRqqMXfWFngfB8JcCaMCphzkF7ugekd3Ja5Nl" target="_blank" class="news-title">Samsung ไทยแถลงขอโทษ เรื่องผู้พิการทางสายตาไม่สามารถเข้าถึงบริการสินเชื่อ พร้อมปรับกระบวนการยืนยันตั</a>
+        
+        <span class="news-meta">♥ 507 · 08 Dec 13:48 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid07F3aeh1kMqq4Lp2rayBnZBZevsxM7tphBTXMv7hCqbaTg1qH281BnUyNmP3aF891l" target="_blank" class="news-title">เปิดอินไซต์คนไทยใช้ ChatGPT ปี 2026 ชอบดูดวง ถามสูตรต้มไข่ ใช้โหมด voice ฝึกฝน เรียนรู้สิ่งใหม่
+
+Ope</a>
+        
+        <span class="news-meta">♥ 124 · 08 Dec 11:54 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/1473173951692087/" target="_blank" class="news-title">TEKA เครื่องครัวคุณภาพจากเยอรมนี
+
+มองหาเครื่องใช้ไฟฟ้าใหม่สำหรับครัวที่บ้าน อย่าลืมแวะดู TEKA แบรนด์</a>
+        
+        <span class="news-meta">♥ 40 · 07 Dec 18:00 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid0MoTWVidAWtpG4tfxrpWRVLemct19csWG3ik911aG2LtWnH5NqmeRVt8DHRFMqBNbl" target="_blank" class="news-title">คอนเสิร์ต BTS WORLD TOUR 'ARIRANG' IN BANGKOK วันสุดท้ายแล้ว  ชาวอาร์มี่อย่าลืมแวะบูธ Samsung หน้าสน</a>
+        
+        <span class="news-meta">♥ 225 · 06 Dec 13:00 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/1634696481197837/" target="_blank" class="news-title">HONGQI EHS4 รถไฟฟ้า 100% เปิดตัวในไทยแล้ว
+
+HONGQI เปิดตัวรถ EHS4 รถ B-SUV ไฟฟ้า 100% ด้วยดีไซน์ที่เป</a>
+        
+        <span class="news-meta">♥ 233 · 06 Dec 11:15 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid0NevsUHsyEADW6Uf64VwXg8wyL8k9PXsW8CZC5jaQKkoNJmiLVZA8RYebGN23ijayl" target="_blank" class="news-title">พรุ่งนี้มาเจอกันได้ที่บูธ AVATR ช่วง บ่ายโมงนะครับ</a>
+        
+        <span class="news-meta">♥ 734 · 05 Dec 14:11 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid02wWkim4VvcR2bhpH6bf1KpG5UUt5J3NRBSTfVzWsncCEfezML32xMHGvaNSxTAfzsl" target="_blank" class="news-title">ชมของจริง สีจริง Apple คอลเลกชั่น RED 
+
+> HomePod mini 2 ราคา 5,200 บาท  หุ้มด้วยผ้าตาข่ายไร้รอยต่อส</a>
+        
+        <span class="news-meta">♥ 397 · 04 Dec 20:00 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid0zt8e4rcttykwnXAvVuUGmXfWpogsN52ymfjfiBSunHpCGzzwD5BEkpLSFeupZPMMl" target="_blank" class="news-title">Meta ขยายขอบเขตแปะป้ายคอนเทนต์ AI โดยเฉพาะภาพ AI ที่เหมือนจริงจนดูไม่ออก 
+
+Meta ประกาศขยายขอบเขตการแ</a>
+        
+        <span class="news-meta">♥ 77 · 04 Dec 15:57 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/spin9.me/posts/pfbid029yQ6FLUo4dZ6j4TdSJLEiJnvJheyXVahbktVtdkiDUSWZsUeYn473yFHBZBAbf5sl" target="_blank" class="news-title">เปิดตัว Backbone Neo – PlayStation Edition จอยเกมสมาร์ทโฟน มี PlayStation Link ในตัว
+.
+Sony Interact</a>
+        
+        <span class="news-meta">♥ 422 · 04 Dec 14:28 ICT</span>
+      </div></div><p class="src-label">iPhonemod (FB) (FB)</p><div class="news-list">
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid034wUkYPB46oQbLd455UidaJ65i5Kzp1VrqAqHPBNXxHBWrQCCsd73ALVFKrdEmGkbl" target="_blank" class="news-title">ผู้เล่น Mod เกม นำ iOS 27 ไปรันบนสมาร์ตโฟนในเกม GTA 6 ได้สำเร็จ
+
+แม้ตัวละครหลักอย่าง Jason และ Lucia</a>
+        
+        <span class="news-meta">♥ 486 · 13 Dec 10:51 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid0ryLiuSygpCLvgZ2EUPb34X8TpRxocJs3H4kHajYgMWTzMbhcwWUcvgUsPwMPg4APl" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">ลือ Apple อาจยุติสายการผลิต iPhone Air อาจเปิดตัวเพียง 2 รุ่นเท่านั้น
+
+มีรายงานจากแหล่งข่าววงในประเท</a>
+        
+        <span class="news-meta">♥ 341 · 13 Dec 10:20 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid0GjFDDjNKVCTFWeMMThChhqELfNGFG61JnVJax9XkR6R2PxccZYFrJNJ81D9eVWJMl" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Apple เผยอันดับแอป และเกม iPhone ยอดดาวน์โหลดสูงสุดใน App Store ไทย ปี 2026
+
+แอปฟรีบน iPhone ยอดดาวน</a>
+        
+        <span class="news-meta">♥ 2K · 13 Dec 06:09 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid02AT8x3aYT2jJEZY2mVdZM4NfL8FwB7YXATDfeTXW6wycCDENEXRhbpiiRExVR46h3l" target="_blank" class="news-title">OpenAI เปิดตัว GPT-6.3 Astra โมเดลเรือธงใหม่ ประมวลผลเสียง และวิดีโอได้โดยตรง พร้อมเพิ่มโควตา 3 เท่า</a>
+        
+        <span class="news-meta">♥ 249 · 12 Dec 11:32 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/1185161733966149/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">iPhone 17 ใช้มามาปีกว่า ปลายปี 2026 นี้ "ยังน่าซื้อไหม?"
+
+คลิปนี้พูดคุยประสบการณ์ใช้งาน iPhone 17 มา</a>
+        
+        <span class="news-meta">♥ 111 · 11 Dec 22:08 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid0bkAAAUSH6HD8BygN3oieiod8ySze2xNWkxvkB29DVYcqDvaxjKMgqS716hQWWd1Rl" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">ชี้เป้า‼️ สินค้า​ Apple ลดราคาใน Shopee กับโปร 12.12
+*ราคาขึ้นอยู่กับส่วนลดที่ใช้  
+
+📱 iPhone
+
+iPhon</a>
+        
+        <span class="news-meta">♥ 96 · 11 Dec 18:08 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/2781433118960601/" target="_blank" class="news-title">อุปกรณ์ไฟฟ้าที่ใช้ทุกวันในออฟฟิศ อยากได้ไปใช้ที่บ้าน #iMoD #Coway #เครื่องกรองน้ํา</a>
+        
+        <span class="news-meta">♥ 130 · 11 Dec 15:18 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/30106528529034606/" target="_blank" class="news-title">vivo X500 Pro Max ถ่ายวิดีโอเป็นยังไง, ตัว Pro ดีไหม? #iMoD #vivo #vivoX500ProMax #vivoX500Pro</a>
+        
+        <span class="news-meta">♥ 97 · 11 Dec 14:22 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/4729502103952031/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">สิ่งที่ชอบใน iPad mini ชิป A20 Pro
+
+เล่าประสบการณ์การใช้ iPad mini ชิป A20 Pro ที่ชูจุดเด่นเรื่องดีไ</a>
+        
+        <span class="news-meta">♥ 61 · 11 Dec 12:02 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/4479889318939861/" target="_blank" class="news-title">แต่งจอล็อกธีมคริสต์มาสบน vivo OriginOS 7 #iMoD #Android #vivo #OriginOS7</a>
+        
+        <span class="news-meta">♥ 101 · 11 Dec 11:42 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid031C9im5FYeNMSeHRiRMJvoH7QpwSU33JLd4XmtXEZriBWBVs6cQVkeohQ6QUDzcoWl" target="_blank" class="news-title">แต่งหน้าจอล็อก vivo ให้เข้าธีมคริสต์มาสด้วยฟีเจอร์บน OriginOS 7 
+
+สวัสดีครับ อาร์ต  iMoD ครับ, อีกไม</a>
+        
+        <span class="news-meta">♥ 211 · 11 Dec 11:40 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid02DQVLY313KZKDQ7tVjgVFMtt52FEYPCWLiZYMvisCeauvaqJCyMH5RzHWmjBuUSDsl" target="_blank" class="news-title">เกิดมามีเงิน อยู่บ้านใหญ่นี่ดีจัง ไม่มีความรู้ความสามารถ แก้ปัญหาไม่เป็น โกหกประชาชนซ้ำแล้วซ้ำเล่า ก</a>
+        
+        <span class="news-meta">♥ 11K · 11 Dec 11:38 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid037XyG3fCVPrX84UKU48gt4sLDbsA1vu4QCsXPqTrPgHM2uyZmNkGUceNh28Fr88dzl" target="_blank" class="news-title">เอาหละ ใคร ๆ ก็เป็น รมต. ได้ แม้ความสามารถไม่มีก็ตาม 💙💙💙💙💙💙💙💙
+https://www.facebook.com/share/p/1F1pX</a>
+        
+        <span class="news-meta">♥ 500 · 11 Dec 10:50 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid02WykGpJJXxTdhr7TQXzw5W52q8ZGo5sHUjSc7Z8vVXrdxh7vb5nQvZDLqrJfCBqE3l" target="_blank" class="news-title">Nvidia ปรับลดเงินเดือนพื้นฐานของ CEO Jensen Huang เหลือเพียง 1 ดอลลาร์ต่อปี
+
+Nvidia แจ้งต่อทางการเรื</a>
+        
+        <span class="news-meta">♥ 168 · 11 Dec 10:25 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid0GoqFJF4rUiw2qTC33zF3WvXSjg3647hMtn7oPYbUgFnqGcgCJeVcsFXuGuGpBHAjl" target="_blank" class="news-title">พรรคเพื่อไทย ไว้วางใจ รมต. ที่ถูกอภิปราย และบอกว่า #ไม่มีความผิดเป็นที่ประจักษ์ 🙄
+แบบนี้น่าตักน้ำกก </a>
+        
+        <span class="news-meta">♥ 6K · 11 Dec 10:05 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid02Foqkze3TvP94UoEwPUYzDuEjNVUsiCNSffnK4hPPJ8WQSCo7tMD2fJetsBJWNe7Bl" target="_blank" class="news-title">vivo X500 Ultra ผ่านการรับรอง EEC เพิ่มอีกแห่ง ลุ้นเปิดตัวระดับ Global
+
+vivo ได้ยืนยันแล้วว่าจะเปิดต</a>
+        
+        <span class="news-meta">♥ 56 · 11 Dec 09:55 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid0oKajeUYghvP6pYsx5nMQkUVhEVtdTrNW9UfhTbqHoAKjLC8z3MWNzcWwyBAc3mLKl" target="_blank" class="news-title">Grok Bot ใช้งานบน Apple Watch ได้แล้ว รองรับการโทรคุยด้วยเสียงจากข้อมือโดยตรง
+
+Apple Watch ต้อนรับแอ</a>
+        
+        <span class="news-meta">♥ 340 · 11 Dec 09:45 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/reel/3382623908792742/" target="_blank" class="news-title">Bixby 2026 พูดไทยได้แล้ว เก่งแค่ไหน #iMoD #Android #Samsung #SamsungGalaxy #Bixby</a>
+        
+        <span class="news-meta">♥ 47 · 11 Dec 09:18 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid02stXPRgzffKox3yge8zsq6vRgNtM5BC5ZcexPEcGx5ibn6CDpK2KjXPoBKFBDYu8vl" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Apple ปล่อยโฆษณา iPhone Duo พร้อมส่งเครื่องลงหน้าร้าน Apple Store รับช่วงเทศกาลปลายปี 2026
+
+Apple ได</a>
+        
+        <span class="news-meta">♥ 104 · 11 Dec 09:15 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.facebook.com/iPhonemod/posts/pfbid031e9ES5EokvkmqmDKbKV7bQ3R44QKVXCGu82yKnZKeJXuC5oijQFrHXsPL7Y4RszFl" target="_blank" class="news-title">พรรครวมไทยสร้างชาติ ถอนตัวจากพรรคร่วมรัฐบาลแล้ว</a>
+        
+        <span class="news-meta">♥ 604 · 11 Dec 09:15 ICT</span>
+      </div></div>  </div></div>
+
+<div class="sec">  <div class="sec-title">⚡ Competitor Topics (72h) + มุมที่เราทำได้    <span style="font-size:10px; color:var(--blue);">อย่า copy — ทำต่างมุม</span></div>  <p style="font-size:12px;color:var(--t3);margin-bottom:8px;">Topics ล่าสุด 72h จากคู่แข่ง— <strong>อย่า copy angle เดิม</strong> ทำมุมต่างได้:</p><div class="tag-box" style="margin-bottom:10px;"><span class="tag">📘 เกิดมามีเงิน อยู่บ้านใหญ่นี่ดีจัง ไม่มีความรู้ความ</span><span class="tag">🎵 มือถือ Samsung รุ่นนี้อาจจะไม่ได้ไปต่อแล้วนะ!?#อาต</span><span class="tag">📘 พรรคเพื่อไทย ไว้วางใจ รมต. ที่ถูกอภิปราย และบอกว่า</span><span class="tag">🎵 จากเครื่องบันทึกเสียง สู่ผู้ช่วยทำงานด้วย AI ที่ให</span><span class="tag">🎵 ชี้เป้ามือถือปัญหาน้อยระบบเสถียร เครื่องแรง งบหมื่</span><span class="tag">📘 Apple เผยอันดับแอป และเกม iPhone ยอดดาวน์โหลดสูงสุ</span><span class="tag">🎵 มุมสวย แต่แสงไม่เป็นใจ ไม่ต้องพกรีเฟลกซ์ให้เกะกะแล</span><span class="tag">🎵 ใครอยากได้ราคานี้ เข้ามาเจอกันในไลฟ์อาตี๋รีวิวได้เ</span><span class="tag">🎵 อาตี๋รีวิว 12.12 ลดใหญ่สุดในปี! รีบเข้ามาในไลฟ์ด่ว</span><span class="tag">📘 ลือ Apple อาจเปิดตัว iPhone ระดับไฮเอนด์ปี 2027 ถึ</span><span class="tag">🎵 รอสิ่งนี้ใน Galaxy S27 อ่จจะผิดหวัง!?#อาตี๋รีวิว #</span><span class="tag">📘 iPhone Duo ผ่านการทดสอบพับทะลุ 1 ล้านครั้ง หน้าจอย</span><span class="tag">📘 พรรครวมไทยสร้างชาติ ถอนตัวจากพรรคร่วมรัฐบาลแล้ว</span><span class="tag">📘 เอาหละ ใคร ๆ ก็เป็น รมต. ได้ แม้ความสามารถไม่มีก็ต</span><span class="tag">📘 ผู้เล่น Mod เกม นำ iOS 27 ไปรันบนสมาร์ตโฟนในเกม GT</span></div><div class="angle-box"><div class="angle-tip">🎯 เจาะ segment ต่าง: คู่แข่งทำ Gen Z → เราทำ cluster_worker</div><div class="angle-tip">📐 ลง deep กว่า: คู่แข่งทำ overview → เราทำ 1 feature แบบละเอียด</div><div class="angle-tip">🔄 Myth-bust: คู่แข่งบอก A → เราพิสูจน์/หักล้างด้วยข้อมูลจริง</div></div></div>
+
+<div class="sec">  <div class="sec-title">🔍 Per-Channel Deep Dive — TikTok <span style="font-size:10px;color:var(--t3);font-weight:400;">7 วันล่าสุด · เรียงจากใหม่สุด → เก่าสุด</span></div>  <p style="font-size:12px; color:var(--t2); margin-bottom:1rem; line-height:1.6;">    โพสต์ TikTok คู่แข่งย้อนหลัง 7 วัน (7 Dec – 13 Dec 2026) เรียงจากใหม่สุด → เก่าสุด<br>    <strong>ใช้ทำอะไร:</strong> ดู pattern ของ title/hook · ตรวจ duration ที่ viral ·     วิเคราะห์ว่าช่องกำลัง pivot ไปทำ topic อะไร · เปรียบ views โพสต์เก่า vs ใหม่<br>    🔥 = viral (ผ่านเกณฑ์ views ≥ 100K หรือ > 5× avg ของช่องนั้น)  </p>  
+  <div class="ch-section">
+    <div class="ch-header">
+      <span>Droidsans <span class="sub">(9 videos)</span></span>
+      <span class="sub">341K total views</span>
+    </div>
+    <table class="tbl">
+      <thead><tr>
+        <th>Title</th><th class="r">Views</th><th class="r">Likes</th>
+        <th class="r">ER%</th><th class="r">Dur</th><th class="r">Posted</th>
+      </tr></thead>
+      <tbody>
+      <tr>
+        <td style="max-width:280px;" title="ชี้เป้ามือถือปัญหาน้อยระบบเสถียร เครื่องแรง งบหมื่นห้า จัดไป Samsung Galaxy A37 5G #Samsung #GalaxyA">
+          <a href="https://www.tiktok.com/@droidsans/video/7717998656879676680" target="_blank" style="color:inherit; text-decoration:none; ">ชี้เป้ามือถือปัญหาน้อยระบบเสถียร เครื่องแรง งบหมื่นห้า จัดไป Samsung G…</a>
+        </td>
+        <td class="r" style="">27K</td>
+        <td class="r">2K</td>
+        <td class="r" style="color:#16a34a;">8.0%</td>
+        <td class="r">50s</td>
+        <td class="r sub">11 Dec 17:56 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="10 ซีรีส์ดังที่คนไทยสนใจมากที่สุดในปี 2026 #Google #yearinsearch">
+          <a href="https://www.tiktok.com/@droidsans/video/7717224392899448070" target="_blank" style="color:inherit; text-decoration:none; ">10 ซีรีส์ดังที่คนไทยสนใจมากที่สุดในปี 2026 #Google #yearinsearch</a>
+        </td>
+        <td class="r" style="">5K</td>
+        <td class="r">223</td>
+        <td class="r" style="color:#d97706;">5.0%</td>
+        <td class="r">19s</td>
+        <td class="r sub">11 Dec 16:05 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="สินค้า 10 อย่างนี้ คนไทยสนใจ ค้นหา Google สูงที่สุดในปี 2026 #Google #Yearinsearch">
+          <a href="https://www.tiktok.com/@droidsans/video/7717224104633371910" target="_blank" style="color:inherit; text-decoration:none; ">สินค้า 10 อย่างนี้ คนไทยสนใจ ค้นหา Google สูงที่สุดในปี 2026 #Google #…</a>
+        </td>
+        <td class="r" style="">9K</td>
+        <td class="r">563</td>
+        <td class="r" style="color:#16a34a;">6.7%</td>
+        <td class="r">24s</td>
+        <td class="r sub">10 Dec 10:10 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="โอกาสสุดท้ายช่วงของแพง มือถือประหยัด งบไม่เกิน 5000 บาท ที่น่าใช้และหาซื้อได้จริงในตอนนี้ ลองให้แล้ว">
+          <a href="https://www.tiktok.com/@droidsans/video/7717208062225911092" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#dc2626;">โอกาสสุดท้ายช่วงของแพง มือถือประหยัด งบไม่เกิน 5000 บาท ที่น่าใช้และหา… 🔥</a>
+        </td>
+        <td class="r" style="font-weight:600; color:#dc2626;">137K</td>
+        <td class="r">7K</td>
+        <td class="r" style="color:#16a34a;">5.5%</td>
+        <td class="r">89s</td>
+        <td class="r sub">10 Dec 07:10 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="OPPO เรือธงรุ่นน้อง สู้รุ่นท็อปไอโฟนได้เลยหรอ OPPO Find X10 เทียบ iPhone 18 Pro Max ถ่ายในทุกสภาพแสง">
+          <a href="https://www.tiktok.com/@droidsans/video/7717197543305760006" target="_blank" style="color:inherit; text-decoration:none; ">OPPO เรือธงรุ่นน้อง สู้รุ่นท็อปไอโฟนได้เลยหรอ OPPO Find X10 เทียบ iPho…</a>
+        </td>
+        <td class="r" style="">29K</td>
+        <td class="r">2K</td>
+        <td class="r" style="color:#16a34a;">6.5%</td>
+        <td class="r">50s</td>
+        <td class="r sub">09 Dec 17:05 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="10 คน ที่ชาวไทยใส่ใจมากสุดในปีนี้ #Google #Yearinsearch">
+          <a href="https://www.tiktok.com/@droidsans/video/7717216091868810548" target="_blank" style="color:inherit; text-decoration:none; ">10 คน ที่ชาวไทยใส่ใจมากสุดในปีนี้ #Google #Yearinsearch</a>
+        </td>
+        <td class="r" style="">12K</td>
+        <td class="r">578</td>
+        <td class="r" style="color:#16a34a;">5.5%</td>
+        <td class="r">23s</td>
+        <td class="r sub">09 Dec 15:20 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="vivo V80 FE รุ่นใหม่ กล้องสวย ZEISS พร้อมกล้องอัลตราไวด์ 50MP ถ่ายมุมกว้างได้คมชัด ✨ #vivoV80FE #เสก">
+          <a href="https://www.tiktok.com/@droidsans/video/7715308558685916468" target="_blank" style="color:inherit; text-decoration:none; ">vivo V80 FE รุ่นใหม่ กล้องสวย ZEISS พร้อมกล้องอัลตราไวด์ 50MP ถ่ายมุมก…</a>
+        </td>
+        <td class="r" style="">24K</td>
+        <td class="r">1K</td>
+        <td class="r" style="color:#16a34a;">5.8%</td>
+        <td class="r">34s</td>
+        <td class="r sub">09 Dec 07:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="มือถือ 3000 บาทที่เหมือนคุ้ม.. รีวิว MEIZU Mblue 22 Pro #MEIZU #mBlue">
+          <a href="https://www.tiktok.com/@droidsans/video/7715364911936818452" target="_blank" style="color:inherit; text-decoration:none; ">มือถือ 3000 บาทที่เหมือนคุ้ม.. รีวิว MEIZU Mblue 22 Pro #MEIZU #mBlue</a>
+        </td>
+        <td class="r" style="">64K</td>
+        <td class="r">3K</td>
+        <td class="r" style="color:#16a34a;">5.7%</td>
+        <td class="r">58s</td>
+        <td class="r sub">08 Dec 07:40 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="5,000 บาทที่ยังให้มาครบ TECNO Spark 50 5G ความจุเยอะ ชิปแรง รองรับ 5G #Tecno #Spark50">
+          <a href="https://www.tiktok.com/@droidsans/video/7715364517126901012" target="_blank" style="color:inherit; text-decoration:none; ">5,000 บาทที่ยังให้มาครบ TECNO Spark 50 5G ความจุเยอะ ชิปแรง รองรับ 5G …</a>
+        </td>
+        <td class="r" style="">34K</td>
+        <td class="r">2K</td>
+        <td class="r" style="color:#16a34a;">6.0%</td>
+        <td class="r">59s</td>
+        <td class="r sub">07 Dec 07:30 ICT</td>
+      </tr></tbody>
+    </table>
+  </div>
+  <div class="ch-section">
+    <div class="ch-header">
+      <span>อาตี๋รีวิว <span class="sub">(28 videos)</span></span>
+      <span class="sub">2.0M total views</span>
+    </div>
+    <table class="tbl">
+      <thead><tr>
+        <th>Title</th><th class="r">Views</th><th class="r">Likes</th>
+        <th class="r">ER%</th><th class="r">Dur</th><th class="r">Posted</th>
+      </tr></thead>
+      <tbody>
+      <tr>
+        <td style="max-width:280px;" title="Macbook ใสเคส ก็สวยเหมือนกันนะเนี่ย!?!?#อาตี๋รีวิว #moov #casemacbook #fyp #tiktokป้ายยา ">
+          <a href="https://www.tiktok.com/@arteereview/video/7718336621891931399" target="_blank" style="color:inherit; text-decoration:none; ">Macbook ใสเคส ก็สวยเหมือนกันนะเนี่ย!?!?#อาตี๋รีวิว #moov #casemacbook …</a>
+        </td>
+        <td class="r" style="">3K</td>
+        <td class="r">82</td>
+        <td class="r" style="color:#d97706;">3.2%</td>
+        <td class="r">81s</td>
+        <td class="r sub">13 Dec 12:12 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="รอสิ่งนี้ใน Galaxy S27 อ่จจะผิดหวัง!?#อาตี๋รีวิว #samsung #samsunggalaxy #s27 #fyp ">
+          <a href="https://www.tiktok.com/@arteereview/video/7718365072128478482" target="_blank" style="color:inherit; text-decoration:none; ">รอสิ่งนี้ใน Galaxy S27 อ่จจะผิดหวัง!?#อาตี๋รีวิว #samsung #samsunggala…</a>
+        </td>
+        <td class="r" style="">34K</td>
+        <td class="r">630</td>
+        <td class="r" style="color:#888888;">2.0%</td>
+        <td class="r">41s</td>
+        <td class="r sub">12 Dec 18:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="หม้อดีไซน์สวยขนาดนี้ใครจะคิดล่ะว่าราคาแค่3xx!?#อาตี๋รีวิว #sheepola #หม้อไฟฟ้า #หม้อไฟฟ้าเอนกประสงค์">
+          <a href="https://www.tiktok.com/@arteereview/video/7718364478043426066" target="_blank" style="color:inherit; text-decoration:none; ">หม้อดีไซน์สวยขนาดนี้ใครจะคิดล่ะว่าราคาแค่3xx!?#อาตี๋รีวิว #sheepola #ห…</a>
+        </td>
+        <td class="r" style="">3K</td>
+        <td class="r">67</td>
+        <td class="r" style="color:#d97706;">2.1%</td>
+        <td class="r">31s</td>
+        <td class="r sub">12 Dec 17:36 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="พิเศษ เฉพาะไลฟ์อาตี๋รีวิวเท่านั้น !?#อาตี๋รีวิว #airpods #a07 #fyp #samsung ">
+          <a href="https://www.tiktok.com/@arteereview/video/7718334667199368456" target="_blank" style="color:inherit; text-decoration:none; ">พิเศษ เฉพาะไลฟ์อาตี๋รีวิวเท่านั้น !?#อาตี๋รีวิว #airpods #a07 #fyp #sa…</a>
+        </td>
+        <td class="r" style="">62K</td>
+        <td class="r">359</td>
+        <td class="r" style="color:#888888;">0.6%</td>
+        <td class="r">38s</td>
+        <td class="r sub">12 Dec 16:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="Ophtus RetinaX Umbra แว่นที่พาเราเข้าสู่ความสงบ แต่ความเท่ยังอยู่ครบ! มีด้วยหรอ!? #ophtus #อาตี๋รีวิ">
+          <a href="https://www.tiktok.com/@arteereview/video/7718332360592198933" target="_blank" style="color:inherit; text-decoration:none; ">Ophtus RetinaX Umbra แว่นที่พาเราเข้าสู่ความสงบ แต่ความเท่ยังอยู่ครบ! …</a>
+        </td>
+        <td class="r" style="">6K</td>
+        <td class="r">79</td>
+        <td class="r" style="color:#888888;">1.3%</td>
+        <td class="r">89s</td>
+        <td class="r sub">12 Dec 15:31 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="จะซื้อ iPhone 16 ขอร้องหยุดเถอะะะะ!!#อาตี๋รีวิว #iphone #iphonetricks #iphone17 #tiktokป้ายยา ">
+          <a href="https://www.tiktok.com/@arteereview/video/7718271880037223688" target="_blank" style="color:inherit; text-decoration:none; ">จะซื้อ iPhone 16 ขอร้องหยุดเถอะะะะ!!#อาตี๋รีวิว #iphone #iphonetricks …</a>
+        </td>
+        <td class="r" style="">12K</td>
+        <td class="r">165</td>
+        <td class="r" style="color:#888888;">1.4%</td>
+        <td class="r">28s</td>
+        <td class="r sub">12 Dec 13:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="ใครอยากได้ราคานี้ เข้ามาเจอกันในไลฟ์อาตี๋รีวิวได้เลย!?#อาตี๋รีวิว #airpods #a07 #fyp #samsung ">
+          <a href="https://www.tiktok.com/@arteereview/video/7718283498699771143" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#dc2626;">ใครอยากได้ราคานี้ เข้ามาเจอกันในไลฟ์อาตี๋รีวิวได้เลย!?#อาตี๋รีวิว #air… 🔥</a>
+        </td>
+        <td class="r" style="font-weight:600; color:#dc2626;">155K</td>
+        <td class="r">1K</td>
+        <td class="r" style="color:#888888;">0.8%</td>
+        <td class="r">15s</td>
+        <td class="r sub">12 Dec 12:22 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="ราคาโคตรจะดี ใึครอยากอยากได้หูฟัง Huawei ตัวใหม่แบบนี้ ห้ามพลาด!!#อาตี๋รีวิว #huawei #huaweifreebuds">
+          <a href="https://www.tiktok.com/@arteereview/video/7718267935566908680" target="_blank" style="color:inherit; text-decoration:none; ">ราคาโคตรจะดี ใึครอยากอยากได้หูฟัง Huawei ตัวใหม่แบบนี้ ห้ามพลาด!!#อาตี…</a>
+        </td>
+        <td class="r" style="">21K</td>
+        <td class="r">91</td>
+        <td class="r" style="color:#888888;">0.4%</td>
+        <td class="r">19s</td>
+        <td class="r sub">12 Dec 12:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="อาตี๋รีวิวก็หวังแค่จะเคลียร์สต็อกแหละ ขายแต่ iPhone รุ่นเก่า!?#อาตี๋รีวิว #iphone #iphonetricks #iph">
+          <a href="https://www.tiktok.com/@arteereview/video/7718257922177912072" target="_blank" style="color:inherit; text-decoration:none; ">อาตี๋รีวิวก็หวังแค่จะเคลียร์สต็อกแหละ ขายแต่ iPhone รุ่นเก่า!?#อาตี๋รี…</a>
+        </td>
+        <td class="r" style="">14K</td>
+        <td class="r">203</td>
+        <td class="r" style="color:#888888;">1.5%</td>
+        <td class="r">73s</td>
+        <td class="r sub">12 Dec 10:42 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="UGREEN X POPMART คอลน้อง HACIPUPU คือโคตรทำถึงน่ารักแบบใจเจ็บเลยคอลนี้!?#อาตี๋รีวิว #ugreen #popmart">
+          <a href="https://www.tiktok.com/@arteereview/video/7718016916345933064" target="_blank" style="color:inherit; text-decoration:none; ">UGREEN X POPMART คอลน้อง HACIPUPU คือโคตรทำถึงน่ารักแบบใจเจ็บเลยคอลนี้…</a>
+        </td>
+        <td class="r" style="">9K</td>
+        <td class="r">69</td>
+        <td class="r" style="color:#888888;">0.9%</td>
+        <td class="r">144s</td>
+        <td class="r sub">11 Dec 19:07 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="หูฟัง Sony ราคาหลักร้อย ในไลฟ์ตอนนี้เท่านั้น!?#อาตี๋รีวิว #sony #หูฟังบลูทูธ #fyp #tiktokป้ายยา ">
+          <a href="https://www.tiktok.com/@arteereview/video/7717992318573382919" target="_blank" style="color:inherit; text-decoration:none; ">หูฟัง Sony ราคาหลักร้อย ในไลฟ์ตอนนี้เท่านั้น!?#อาตี๋รีวิว #sony #หูฟัง…</a>
+        </td>
+        <td class="r" style="">87K</td>
+        <td class="r">473</td>
+        <td class="r" style="color:#888888;">0.6%</td>
+        <td class="r">35s</td>
+        <td class="r sub">11 Dec 17:32 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="อาตี๋รีวิว 12.12 ลดใหญ่สุดในปี! รีบเข้ามาในไลฟ์ด่วน! ก่อนจะไม่ทันนะ!! #อาตี๋รีวิว #fyp #1212ลดใหญ่ท้">
+          <a href="https://www.tiktok.com/@arteereview/video/7717979537711123732" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#dc2626;">อาตี๋รีวิว 12.12 ลดใหญ่สุดในปี! รีบเข้ามาในไลฟ์ด่วน! ก่อนจะไม่ทันนะ!! … 🔥</a>
+        </td>
+        <td class="r" style="font-weight:600; color:#dc2626;">103K</td>
+        <td class="r">987</td>
+        <td class="r" style="color:#888888;">1.0%</td>
+        <td class="r">35s</td>
+        <td class="r sub">11 Dec 16:42 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="ดีลสุดพิเศษ เฉพาะ แคมเปญเลขเบิ้ลสุดท้ายนี้เท่านั้น ใครอยากได้ วันนี้มาเจอกัน เวลา 17.00 ลดพิเศษ หมดแ">
+          <a href="https://www.tiktok.com/@arteereview/video/7717941552395570450" target="_blank" style="color:inherit; text-decoration:none; ">ดีลสุดพิเศษ เฉพาะ แคมเปญเลขเบิ้ลสุดท้ายนี้เท่านั้น ใครอยากได้ วันนี้มา…</a>
+        </td>
+        <td class="r" style="">77K</td>
+        <td class="r">253</td>
+        <td class="r" style="color:#888888;">0.4%</td>
+        <td class="r">-</td>
+        <td class="r sub">11 Dec 14:15 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="มือถือ Samsung รุ่นนี้อาจจะไม่ได้ไปต่อแล้วนะ!?#อาตี๋รีวิว #samsung #samsunggalaxy #oneui10 #fyp ">
+          <a href="https://www.tiktok.com/@arteereview/video/7717906896220458248" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#dc2626;">มือถือ Samsung รุ่นนี้อาจจะไม่ได้ไปต่อแล้วนะ!?#อาตี๋รีวิว #samsung #sa… 🔥</a>
+        </td>
+        <td class="r" style="font-weight:600; color:#dc2626;">160K</td>
+        <td class="r">7K</td>
+        <td class="r" style="color:#d97706;">5.0%</td>
+        <td class="r">54s</td>
+        <td class="r sub">11 Dec 13:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="มือถือราคาดี ปี 2027 จะไม่มีอีกแล้วว!!#อาตี๋รีวิว #fyp #iphone #tiktokป้ายยา #samsung ">
+          <a href="https://www.tiktok.com/@arteereview/video/7717905538880670977" target="_blank" style="color:inherit; text-decoration:none; ">มือถือราคาดี ปี 2027 จะไม่มีอีกแล้วว!!#อาตี๋รีวิว #fyp #iphone #tiktok…</a>
+        </td>
+        <td class="r" style="">55K</td>
+        <td class="r">463</td>
+        <td class="r" style="color:#888888;">0.9%</td>
+        <td class="r">52s</td>
+        <td class="r sub">11 Dec 12:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="พร้อมกันอ๊ะยางงง วันนี้อาตี๋มีแจกทองนะค้าบบบ!?#อาตี๋รีวิว #fyp #iphone #ทอง #aurora ">
+          <a href="https://www.tiktok.com/@arteereview/video/7717891677645540615" target="_blank" style="color:inherit; text-decoration:none; ">พร้อมกันอ๊ะยางงง วันนี้อาตี๋มีแจกทองนะค้าบบบ!?#อาตี๋รีวิว #fyp #iphone…</a>
+        </td>
+        <td class="r" style="">30K</td>
+        <td class="r">161</td>
+        <td class="r" style="color:#888888;">0.6%</td>
+        <td class="r">18s</td>
+        <td class="r sub">11 Dec 11:01 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="สิ้นปีแบบนี้ถ้าไม่กินหมูกระทะแล้วจะกินอะไรอะพี่!!#อาตี๋รีวิว #เตาปิ้งย่าง #หมูกระทะ #fyp #เตาหมูกะทะ">
+          <a href="https://www.tiktok.com/@arteereview/video/7717887353875909906" target="_blank" style="color:inherit; text-decoration:none; ">สิ้นปีแบบนี้ถ้าไม่กินหมูกระทะแล้วจะกินอะไรอะพี่!!#อาตี๋รีวิว #เตาปิ้งย…</a>
+        </td>
+        <td class="r" style="">6K</td>
+        <td class="r">41</td>
+        <td class="r" style="color:#888888;">0.7%</td>
+        <td class="r">42s</td>
+        <td class="r sub">11 Dec 10:44 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="อาตี๋รีวิวลดโหดส่งท้ายปี! เจอกับตี๋โอวันที่ 11.12 เวลา 17.00 น. เป็นต้นไป ของลดโหดสุดท้ายปีแน่นอน!! ">
+          <a href="https://www.tiktok.com/@arteereview/video/7717628046655671573" target="_blank" style="color:inherit; text-decoration:none; ">อาตี๋รีวิวลดโหดส่งท้ายปี! เจอกับตี๋โอวันที่ 11.12 เวลา 17.00 น. เป็นต้…</a>
+        </td>
+        <td class="r" style="">100K</td>
+        <td class="r">716</td>
+        <td class="r" style="color:#888888;">0.7%</td>
+        <td class="r">62s</td>
+        <td class="r sub">10 Dec 18:35 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="Carplayแบบสายไม่ต้องใช้แล้ว อันนี้ดีกว่าเยอะ!?#อาตี๋รีวิว #carplay #gojoodoq #tiktokป้ายยา #fyp ">
+          <a href="https://www.tiktok.com/@arteereview/video/7717615807806770450" target="_blank" style="color:inherit; text-decoration:none; ">Carplayแบบสายไม่ต้องใช้แล้ว อันนี้ดีกว่าเยอะ!?#อาตี๋รีวิว #carplay #go…</a>
+        </td>
+        <td class="r" style="">13K</td>
+        <td class="r">96</td>
+        <td class="r" style="color:#888888;">0.8%</td>
+        <td class="r">47s</td>
+        <td class="r sub">10 Dec 17:11 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="หูฟังตัวใหม่จาก Huawei ที่บอกเลยว่าโคตรดี ในราคาไม่ถึงพัน!?#อาตี๋รีวิว #huawei #huaweifreebudsse5max">
+          <a href="https://www.tiktok.com/@arteereview/video/7717598796472945921" target="_blank" style="color:inherit; text-decoration:none; ">หูฟังตัวใหม่จาก Huawei ที่บอกเลยว่าโคตรดี ในราคาไม่ถึงพัน!?#อาตี๋รีวิว…</a>
+        </td>
+        <td class="r" style="">39K</td>
+        <td class="r">157</td>
+        <td class="r" style="color:#888888;">0.4%</td>
+        <td class="r">67s</td>
+        <td class="r sub">10 Dec 16:05 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="ปีนี้ทุกคนเสียเงินไปกับ Tiktok เท่าไร คอมเมนต์มา!?#อาตี๋รีวิว #fyp #tiktok #ป้ายยาtiktok #2026 ">
+          <a href="https://www.tiktok.com/@arteereview/video/7717531449909316871" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#dc2626;">ปีนี้ทุกคนเสียเงินไปกับ Tiktok เท่าไร คอมเมนต์มา!?#อาตี๋รีวิว #fyp #ti… 🔥</a>
+        </td>
+        <td class="r" style="font-weight:600; color:#dc2626;">154K</td>
+        <td class="r">2K</td>
+        <td class="r" style="color:#d97706;">2.0%</td>
+        <td class="r">50s</td>
+        <td class="r sub">10 Dec 12:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="เซตคู่แลกของขวัญจาก Seagull ในราคาแค่หลักร้อย แต่เฉพาะไลฟ์ และเฉพาะแคมเปญ 12.12 นี้เท่านั้น!!#อาตี๋ร">
+          <a href="https://www.tiktok.com/@arteereview/video/7717521272070114566" target="_blank" style="color:inherit; text-decoration:none; ">เซตคู่แลกของขวัญจาก Seagull ในราคาแค่หลักร้อย แต่เฉพาะไลฟ์ และเฉพาะแคม…</a>
+        </td>
+        <td class="r" style="">36K</td>
+        <td class="r">167</td>
+        <td class="r" style="color:#888888;">0.5%</td>
+        <td class="r">47s</td>
+        <td class="r sub">10 Dec 11:40 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="แถลงการณ์จากอาตี๋รีวิว ของ 12.12 มีจำนวนจำกัด! สิ้นปีแล้วใครเล็งอะไรอยู่รีบเข้ามาในไลฟ์เลย! #อาตี๋รี">
+          <a href="https://www.tiktok.com/@arteereview/video/7717512016763653396" target="_blank" style="color:inherit; text-decoration:none; ">แถลงการณ์จากอาตี๋รีวิว ของ 12.12 มีจำนวนจำกัด! สิ้นปีแล้วใครเล็งอะไรอย…</a>
+        </td>
+        <td class="r" style="">41K</td>
+        <td class="r">266</td>
+        <td class="r" style="color:#888888;">0.6%</td>
+        <td class="r">68s</td>
+        <td class="r sub">10 Dec 10:28 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="เก็บทริคจากตี๋โอ พร้อมลุย TikTok Shop 12.12 Creator League! #tiktokshop1212ลดใหญ่ท้ายปี #tiktokshop1">
+          <a href="https://www.tiktok.com/@arteereview/video/7717259755332406549" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#dc2626;">เก็บทริคจากตี๋โอ พร้อมลุย TikTok Shop 12.12 Creator League! #tiktoksho… 🔥</a>
+        </td>
+        <td class="r" style="font-weight:600; color:#dc2626;">448K</td>
+        <td class="r">1K</td>
+        <td class="r" style="color:#888888;">0.3%</td>
+        <td class="r">116s</td>
+        <td class="r sub">09 Dec 18:09 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="12.12 ในอาตี๋มีราคาดีอย่างเดียวหรอ!? ดูคลิปนี้ก่อน!! #อาตี๋รีวิว #1212ลดใหญ่ท้ายปี #fyp #tiktokshop ">
+          <a href="https://www.tiktok.com/@arteereview/video/7717240111917993236" target="_blank" style="color:inherit; text-decoration:none; ">12.12 ในอาตี๋มีราคาดีอย่างเดียวหรอ!? ดูคลิปนี้ก่อน!! #อาตี๋รีวิว #1212…</a>
+        </td>
+        <td class="r" style="">90K</td>
+        <td class="r">715</td>
+        <td class="r" style="color:#888888;">0.8%</td>
+        <td class="r">58s</td>
+        <td class="r sub">09 Dec 16:53 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="ปีหน้าปีชง iPhone 13 แน่นอน ร้อนไม่พอค้างอีก!! #อาตี๋รีวิว #คนไทยเป็นคนตลก #apple #iphone #fyp ">
+          <a href="https://www.tiktok.com/@arteereview/video/7717218855680019732" target="_blank" style="color:inherit; text-decoration:none; ">ปีหน้าปีชง iPhone 13 แน่นอน ร้อนไม่พอค้างอีก!! #อาตี๋รีวิว #คนไทยเป็นค…</a>
+        </td>
+        <td class="r" style="">53K</td>
+        <td class="r">1K</td>
+        <td class="r" style="color:#d97706;">3.4%</td>
+        <td class="r">29s</td>
+        <td class="r sub">09 Dec 15:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="12.12 อาตี๋รีวิวลด iPhone 18 Pro กับ 18 Pro Max มาลดเยอะที่สุดของปีแล้ว!? #อาตี๋รีวิว #fyp #1212ลดให">
+          <a href="https://www.tiktok.com/@arteereview/video/7717177357164956934" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#dc2626;">12.12 อาตี๋รีวิวลด iPhone 18 Pro กับ 18 Pro Max มาลดเยอะที่สุดของปีแล้… 🔥</a>
+        </td>
+        <td class="r" style="font-weight:600; color:#dc2626;">128K</td>
+        <td class="r">1K</td>
+        <td class="r" style="color:#888888;">1.0%</td>
+        <td class="r">53s</td>
+        <td class="r sub">09 Dec 14:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="Honor Play20A  ตัวใหม่ทำถึง มีจอหลัง ในราคาหลักพันต้นๆ!?#อาตี๋รีวิว #honor #honorplay20a #fyp #tikto">
+          <a href="https://www.tiktok.com/@arteereview/video/7717176846936427783" target="_blank" style="color:inherit; text-decoration:none; ">Honor Play20A  ตัวใหม่ทำถึง มีจอหลัง ในราคาหลักพันต้นๆ!?#อาตี๋รีวิว #h…</a>
+        </td>
+        <td class="r" style="">12K</td>
+        <td class="r">130</td>
+        <td class="r" style="color:#888888;">1.2%</td>
+        <td class="r">68s</td>
+        <td class="r sub">09 Dec 13:20 ICT</td>
+      </tr></tbody>
+    </table>
+  </div>
+  <div class="ch-section">
+    <div class="ch-header">
+      <span>เอกวิทย์ <span class="sub">(7 videos)</span></span>
+      <span class="sub">1.5M total views</span>
+    </div>
+    <table class="tbl">
+      <thead><tr>
+        <th>Title</th><th class="r">Views</th><th class="r">Likes</th>
+        <th class="r">ER%</th><th class="r">Dur</th><th class="r">Posted</th>
+      </tr></thead>
+      <tbody>
+      <tr>
+        <td style="max-width:280px;" title="มุมสวย แต่แสงไม่เป็นใจ ไม่ต้องพกรีเฟลกซ์ให้เกะกะแล้วครับ! 📸 ใช้ Virtual Reflector ฟีเจอร์แผ่นสะท้อนแ">
+          <a href="https://www.tiktok.com/@peeakewit/video/7718419142977735944" target="_blank" style="color:inherit; text-decoration:none; ">มุมสวย แต่แสงไม่เป็นใจ ไม่ต้องพกรีเฟลกซ์ให้เกะกะแล้วครับ! 📸 ใช้ Virtua…</a>
+        </td>
+        <td class="r" style="">22K</td>
+        <td class="r">1K</td>
+        <td class="r" style="color:#16a34a;">6.8%</td>
+        <td class="r">68s</td>
+        <td class="r sub">12 Dec 21:08 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="จากเครื่องบันทึกเสียง สู่ผู้ช่วยทำงานด้วย AI ที่ให้สิทธิ์ถอดเสียงไม่จำกัดนานถึง 5 ปี! Philips VTR790">
+          <a href="https://www.tiktok.com/@peeakewit/video/7718013480313310484" target="_blank" style="color:inherit; text-decoration:none; ">จากเครื่องบันทึกเสียง สู่ผู้ช่วยทำงานด้วย AI ที่ให้สิทธิ์ถอดเสียงไม่จำ…</a>
+        </td>
+        <td class="r" style="">78K</td>
+        <td class="r">2K</td>
+        <td class="r" style="color:#d97706;">2.8%</td>
+        <td class="r">161s</td>
+        <td class="r sub">11 Dec 18:54 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="นาฬิกาเรือนเดียว แต่แต่งตัวได้หลายลุค แค่เปลี่ยนสาย! Realfit Watch Pro สมาร์ตวอตช์หน้าปัดทรงกลม ดีไซ">
+          <a href="https://www.tiktok.com/@peeakewit/video/7717918437716151558" target="_blank" style="color:inherit; text-decoration:none; ">นาฬิกาเรือนเดียว แต่แต่งตัวได้หลายลุค แค่เปลี่ยนสาย! Realfit Watch Pro…</a>
+        </td>
+        <td class="r" style="">94K</td>
+        <td class="r">185</td>
+        <td class="r" style="color:#888888;">0.2%</td>
+        <td class="r">142s</td>
+        <td class="r sub">11 Dec 12:45 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="หัวชาร์จเดี๋ยวนี้มีทั้งหน้าจอและ AI แล้ว! AUKEY Aivyo Swift Kit 45W รุ่น PA-B13 หัวชาร์จ GaN ที่แสดง">
+          <a href="https://www.tiktok.com/@peeakewit/video/7717630448251227398" target="_blank" style="color:inherit; text-decoration:none; ">หัวชาร์จเดี๋ยวนี้มีทั้งหน้าจอและ AI แล้ว! AUKEY Aivyo Swift Kit 45W รุ…</a>
+        </td>
+        <td class="r" style="">49K</td>
+        <td class="r">162</td>
+        <td class="r" style="color:#888888;">0.4%</td>
+        <td class="r">172s</td>
+        <td class="r sub">10 Dec 18:07 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="TOYOTA ไม่ได้มีแค่ SUV ไฟฟ้าแล้วนะ กระบะไฟฟ้า 100% ก็มีแล้ว! . วันนี้พามาเดินงาน Motor Expo 2026 พร้">
+          <a href="https://www.tiktok.com/@peeakewit/video/7717286192907341076" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#dc2626;">TOYOTA ไม่ได้มีแค่ SUV ไฟฟ้าแล้วนะ กระบะไฟฟ้า 100% ก็มีแล้ว! . วันนี้พ… 🔥</a>
+        </td>
+        <td class="r" style="font-weight:600; color:#dc2626;">1.0M</td>
+        <td class="r">6K</td>
+        <td class="r" style="color:#888888;">0.6%</td>
+        <td class="r">166s</td>
+        <td class="r sub">09 Dec 19:51 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="ถ้าจะซื้อพาวเวอร์แบงก์ MagSafe สักตัวในปี 2026 ควรได้อะไรบ้าง? 6 เรื่องที่พี่เอกอยากให้ดูก่อนซื้อ ทั">
+          <a href="https://www.tiktok.com/@peeakewit/video/7716811317579091252" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#dc2626;">ถ้าจะซื้อพาวเวอร์แบงก์ MagSafe สักตัวในปี 2026 ควรได้อะไรบ้าง? 6 เรื่อ… 🔥</a>
+        </td>
+        <td class="r" style="font-weight:600; color:#dc2626;">103K</td>
+        <td class="r">250</td>
+        <td class="r" style="color:#888888;">0.3%</td>
+        <td class="r">162s</td>
+        <td class="r sub">08 Dec 13:09 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:280px;" title="หูฟังไร้สาย ANC 52 dB ราคาไม่ถึง 900 บาท! HUAWEI FreeBuds SE 5 MAX ให้ทั้งแบตเตอรี่สูงสุด 80 ชั่วโมง">
+          <a href="https://www.tiktok.com/@peeakewit/video/7716453760133795092" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#dc2626;">หูฟังไร้สาย ANC 52 dB ราคาไม่ถึง 900 บาท! HUAWEI FreeBuds SE 5 MAX ให้… 🔥</a>
+        </td>
+        <td class="r" style="font-weight:600; color:#dc2626;">195K</td>
+        <td class="r">747</td>
+        <td class="r" style="color:#888888;">0.4%</td>
+        <td class="r">154s</td>
+        <td class="r sub">07 Dec 14:01 ICT</td>
+      </tr></tbody>
+    </table>
+  </div></div>
+
+<div class="sec">  <div class="sec-title">📘 Per-Channel Deep Dive — Facebook <span style="font-size:10px;color:var(--t3);font-weight:400;">โพสต์ล่าสุด · เรียงจากใหม่สุด</span></div>  
+  <div class="ch-section">
+    <div class="ch-header">
+      <span>📘 iPhone iOS Thailand <span class="sub">(30 posts)</span></span>
+    </div>
+    <table class="tbl">
+      <thead><tr>
+        <th>Title</th><th class="r">Likes</th><th class="r">Comments</th>
+        <th class="r">Shares</th><th class="r">Posted</th>
+      </tr></thead>
+      <tbody>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid0NoZJ9Y9GQWgJVuqocgd7d3tsghAWr8gCGC4eMTrkn3PbQ6CQTAf6m9uzhNpeRYeXl" target="_blank" style="color:inherit; text-decoration:none; ">🚨 iOS 27.3 เตรียมมาแล้วสัปดาห์หน้า! เปิด 3 ฟีเจอร์ใหม่ที่น่าลอง แอปสุขภาพโฉมใหม่…</a>
+        </td>
+        <td class="r">♥ 64</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ 5</td>
+        <td class="r sub">13 Dec 19:22 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/2214995532727139/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">อยากเจอช่าง✅ #ซ่อมไอโฟนขอนแก่น #ร้านซ่อมไอโฟนขอนแก่น #MacUpStudio #ซ่อมจอขาว #iP…</a>
+        </td>
+        <td class="r">♥ 7</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ 3</td>
+        <td class="r sub">12 Dec 08:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1557503012935832/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">📱 ก่อนซื้อ iPhone มือ 2 แนะนำเช็กให้ครบ 6 จุดสำคัญก่อนจ่ายเงิน
+
+ใครกำลังเล็งไอโฟ…</a>
+        </td>
+        <td class="r">♥ 61</td>
+        <td class="r">💬 4</td>
+        <td class="r">↗ 17</td>
+        <td class="r sub">10 Dec 18:52 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/2058302844854631/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">ใครไม่อยากโป๊ะให้คนอื่นเห็นรูปในเครื่อง รีบทำตามด่วนๆ!💥
+
+#Apple #iPhone #ios 
+#A…</a>
+        </td>
+        <td class="r">♥ 56</td>
+        <td class="r">💬 4</td>
+        <td class="r">↗ 13</td>
+        <td class="r sub">10 Dec 15:11 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid0HCsm51KJN4vE9xA4dsTTrcK9qYXXCm42Z7JsTG9BirTcjaLuiB4EmvxLdYUhL5KKl" target="_blank" style="color:inherit; text-decoration:none; ">AirPods Pro 4 เตรียมอัปเกรดครั้งใหญ่! 
+
+Apple อาจกำลังซุ่มพัฒนา AirPods Pro 4 ที…</a>
+        </td>
+        <td class="r">♥ 46</td>
+        <td class="r">💬 5</td>
+        <td class="r">↗ 14</td>
+        <td class="r sub">10 Dec 15:07 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid026mCJZnf4CHWbLRqetS7pF6BTk8gh4TPSsWN4Drf7nSLKgbkUeF8DACE7gUjJDZ3Sl" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">🚨📱iPhone 18 เจอปัญหาผลิตล่าช้าหลายครั้ง! ต้นทุน RAM พุ่ง แถมการตัดสินใจของซีอีโอ…</a>
+        </td>
+        <td class="r">♥ 159</td>
+        <td class="r">💬 3</td>
+        <td class="r">↗ 15</td>
+        <td class="r sub">10 Dec 11:52 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/29373497462316682/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">iPhone 13 อาการแบตเตอรี่เสื่อม #ซ่อมไอโฟนขอนแก่น #ร้านซ่อมไอโฟนขอนแก่น #MacUpStu…</a>
+        </td>
+        <td class="r">♥ 29</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ 4</td>
+        <td class="r sub">10 Dec 08:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid027dehRRLw6wDGswmQCTTuUjuVWDB9MGcHovQx6VG6Uwn4wWLNWy7BEj4HDfLjhhiLl" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">📢แจ้งวันหยุดเทศกาลปีใหม่ iPhone iOS Thailand
+หยุดตั้งแต่วันที่ 28 ธันวาคม 2569 ถ…</a>
+        </td>
+        <td class="r">♥ 21</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ 3</td>
+        <td class="r sub">10 Dec 00:02 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid02PRpBmbpHCHdxctAEaw1KjNbc7WMReHrE5G6c3SLfBciU3kCAAWBFyZTpgUdbVQTxl" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">🚨 Apple เตรียมเปิดตัว iPad ใหม่ 3 รุ่นต้นปี 2027! รุ่นเริ่มต้นได้ชิป A19, iPad A…</a>
+        </td>
+        <td class="r">♥ 69</td>
+        <td class="r">💬 3</td>
+        <td class="r">↗ 9</td>
+        <td class="r sub">09 Dec 17:47 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1012652804725602/" target="_blank" style="color:inherit; text-decoration:none; ">เงินซื้อพี่ไม่ได้ ถ้าไม่มากพอ ! #ซ่อมมือถือกังสดาล #ซ่อมไอโฟนกังสดาล #เปิดการมอง…</a>
+        </td>
+        <td class="r">♥ 39</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ 3</td>
+        <td class="r sub">09 Dec 15:23 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid08PZ6n7eVjqGGB1oQbZNjpvnvAQTdipAUCPT3tpthaogv5oZistU2EW3xKG7kJwy8l" target="_blank" style="color:inherit; text-decoration:none; ">ช็อคโลก! Microsoft ประกาศ AI สื่อสารกัน ด้วยภาษาตัวเอง ไม่ทำตามคำสั่งของมนุษย์ ป…</a>
+        </td>
+        <td class="r">♥ 2K</td>
+        <td class="r">💬 194</td>
+        <td class="r">↗ 112</td>
+        <td class="r sub">09 Dec 13:07 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid0RXUXgbVNq22F4HhaBbTRczPpGdwPVMm5LbmYKHQqXmtsdDgV7ciqUNaR8vhczKAvl" target="_blank" style="color:inherit; text-decoration:none; ">ด่วน ! Appleโดนแฮก
+บริการด้านออนไลน์ App Store, Apple Music, 
+Apple TV  ตอนนี้ขั…</a>
+        </td>
+        <td class="r">♥ 686</td>
+        <td class="r">💬 10</td>
+        <td class="r">↗ 44</td>
+        <td class="r sub">09 Dec 12:46 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1014550717867390/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">🐠🫧สอนวิธีทำภาพมีปลาทองว่ายน่ารักๆ✨ 
+
+ #iPhone #Apple  #trendy #goldfish 
+#iphone…</a>
+        </td>
+        <td class="r">♥ 28</td>
+        <td class="r">💬 3</td>
+        <td class="r">↗ 8</td>
+        <td class="r sub">09 Dec 12:16 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1616751539865081/" target="_blank" style="color:inherit; text-decoration:none; ">ร้านผ่อนมือถือ สาขากังสดาล #ขอนแก่น #ผ่อนไอโฟนขอนแก่น #HoukandBankPlusขอนแก่น #h…</a>
+        </td>
+        <td class="r">♥ 24</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ 3</td>
+        <td class="r sub">09 Dec 08:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid0BN77cL8QZXjDZGnBMLHR4sdeb2DM682na5cnFYtpLcqqa99B3Gj3VXCJijZxotwpl" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">🍎 iPhone 18 รุ่นธรรมดาเตรียมอัปเกรดครั้งใหญ่! ลือแบตเตอรี่เพิ่ม ชิป A20 2nm พร้อ…</a>
+        </td>
+        <td class="r">♥ 355</td>
+        <td class="r">💬 20</td>
+        <td class="r">↗ 15</td>
+        <td class="r sub">08 Dec 18:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid06JmWqCYroQ3mXW9EvPypm4qo9cyLYdHDEuRgoiRoDbGkCNHVfpF7N3gqLURvBikwl" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">🚨💻 Apple เร่งตรวจสอบปัญหาหน้าจอ MacBook Pro PROLED XDR! ผู้ใช้บางรายเจออาการปวดต…</a>
+        </td>
+        <td class="r">♥ 25</td>
+        <td class="r">💬 3</td>
+        <td class="r">↗ 3</td>
+        <td class="r sub">08 Dec 12:49 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1841044293823559/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">iPhone 13 Pro แบตขึ้นบริการ #ซ่อมไอโฟนขอนแก่น #ร้านซ่อมไอโฟนขอนแก่น #MacUpStudio…</a>
+        </td>
+        <td class="r">♥ 30</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ 3</td>
+        <td class="r sub">08 Dec 08:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/3409974465870121/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">📱 ใช้ iPhone ยังไงให้แบตเสื่อมช้าลง?
+ใครอยากถนอมแบตเตอรี่ให้อยู่กับเราไปนานๆ ต้อ…</a>
+        </td>
+        <td class="r">♥ 315</td>
+        <td class="r">💬 9</td>
+        <td class="r">↗ 26</td>
+        <td class="r sub">07 Dec 17:46 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1477545554509588/" target="_blank" style="color:inherit; text-decoration:none; ">ลดไปเลยทุกรุ่น 15% เมื่อเข้ามาเปลี่ยนแบต Houkandbank #ซ่อมมือถือกังสดาล #ซ่อมไอโ…</a>
+        </td>
+        <td class="r">♥ 29</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ 1</td>
+        <td class="r sub">06 Dec 17:16 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/2623028618219466/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">ฝาแฝดแรงเงา แบตจะหมดเหมือนกัน ของมุนินดับไปแล้ว แต่มุตายังใช้ต่อได้ชิลๆ??!
+
+#iPh…</a>
+        </td>
+        <td class="r">♥ 39</td>
+        <td class="r">💬 8</td>
+        <td class="r">↗ 15</td>
+        <td class="r sub">06 Dec 11:18 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/3147076835496166/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">iPhone 11 มาในอาการจอเสีย ตัวเครื่องโดนน้ำมา #ซ่อมไอโฟนขอนแก่น #ร้านซ่อมไอโฟนขอน…</a>
+        </td>
+        <td class="r">♥ 19</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ -</td>
+        <td class="r sub">06 Dec 08:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/2280802842490182/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">iPhone 14 ProMax แบตเตอรี่เสื่อม #ซ่อมไอโฟนขอนแก่น #ร้านซ่อมไอโฟนขอนแก่น #MacUpS…</a>
+        </td>
+        <td class="r">♥ 24</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ 1</td>
+        <td class="r sub">05 Dec 08:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1742674867190286/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">iPad Air 4 เสียบชาร์จไว้ทั้งคืน เช้ามาเครื่องเปิดไม่ติด  #ซ่อมiPhoneกังสดาล #ซ่อ…</a>
+        </td>
+        <td class="r">♥ 12</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ -</td>
+        <td class="r sub">04 Dec 08:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid02r4ovJk3vqf6NcMv1z6y8xdFhKbJaoS8HNCVsyCJrbZbtLgjeUrVVXGA71DmJuYS1l" target="_blank" style="color:inherit; text-decoration:none; ">ด่วน ! Elon Musk เตือนให้เปลี่ยน รหัสผ่านทุกบัญชี ให้ยากขึ้น เพราะ AI ทำให้ระบบร…</a>
+        </td>
+        <td class="r">♥ 395</td>
+        <td class="r">💬 8</td>
+        <td class="r">↗ 15</td>
+        <td class="r sub">03 Dec 15:29 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid09PsZCLg9VHjP5cHPPMW1bAakwXG8Ds1do2U4L7YwXXn2CE87NeDUGdxD7cCxqsyFl" target="_blank" style="color:inherit; text-decoration:none; ">ช่วงนี้ชุดไทยมาแรง
+อวดชุดไทยกันครับ
+🖼️📸🇹🇭❤️</a>
+        </td>
+        <td class="r">♥ 80</td>
+        <td class="r">💬 31</td>
+        <td class="r">↗ -</td>
+        <td class="r sub">03 Dec 12:52 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid02Cvy84xoqNfUAGRAK6DuZbrDaxxF8Cpefre2UEH6t5XVxjVwW2ME6RDhv49N1iEy6l" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">หลุดดีไซน์ iPhone 18e ลุ้นบอกลาติ่งหน้าจอ เตรียมใช้ Dynamic Island ครั้งแรกในรุ่…</a>
+        </td>
+        <td class="r">♥ 20</td>
+        <td class="r">💬 4</td>
+        <td class="r">↗ 5</td>
+        <td class="r sub">03 Dec 10:55 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1664603068783241/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">ทำไมแพงจัง #ซ่อมiPhoneกังสดาล #ซ่อมiPadขอนแก่น #ซ่อมมือถือขอนแก่น #macupstudio  …</a>
+        </td>
+        <td class="r">♥ 30</td>
+        <td class="r">💬 2</td>
+        <td class="r">↗ 1</td>
+        <td class="r sub">03 Dec 08:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid0r5aJ29bQvpwxt6SSu5CwWo26peZcvyR4UtySkBHjn4eXt3k6qVcUfKBRiqLANyfXl" target="_blank" style="color:inherit; text-decoration:none; ">Thank you to Meta for helping showcase Thai culture to the world. 🇹🇭</a>
+        </td>
+        <td class="r">♥ 163</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 13</td>
+        <td class="r sub">02 Dec 12:55 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid0gH2YaJ5ogGQyZiW4cnuqjjGVcHEjtr2CBHdWKdPFa1ypuBLNxTvcAuB3gjEwsWrBl" target="_blank" style="color:inherit; text-decoration:none; ">🇹🇭 อีกก้าวสำคัญของมรดกไทย! “ชุดไทย” ได้รับการขึ้นทะเบียนจาก UNESCO สู่มรดกวัฒนธร…</a>
+        </td>
+        <td class="r">♥ 129</td>
+        <td class="r">💬 7</td>
+        <td class="r">↗ 7</td>
+        <td class="r sub">02 Dec 12:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhoneiOSThailand/posts/pfbid0Af3Tg8M9ViQN7oZeDmHkVtr7qZvCSo6dofMHnU7KMmbfx8sqAz2T1hA4zfRTnnB8l" target="_blank" style="color:inherit; text-decoration:none; ">ไหนวันนี้ใครใส่ 
+#ชุดไทย กันบ้าง? 
+มาอวดกันหน่อย 
+#ชุดไทยจะไปยูเนสโก้ 🇹🇭</a>
+        </td>
+        <td class="r">♥ 93</td>
+        <td class="r">💬 16</td>
+        <td class="r">↗ 1</td>
+        <td class="r sub">02 Dec 10:39 ICT</td>
+      </tr></tbody>
+    </table>
+  </div>
+  <div class="ch-section">
+    <div class="ch-header">
+      <span>📘 Spin9 <span class="sub">(30 posts)</span></span>
+    </div>
+    <table class="tbl">
+      <thead><tr>
+        <th>Title</th><th class="r">Likes</th><th class="r">Comments</th>
+        <th class="r">Shares</th><th class="r">Posted</th>
+      </tr></thead>
+      <tbody>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1476563095543752/" target="_blank" style="color:inherit; text-decoration:none; ">รีวิว BMW X5 โฉมใหม่ (G65) — ใหม่ทุกอย่าง ขับดีจริง เปิดราคาไม่เกิน 5.5 ล้าน
+
+คล…</a>
+        </td>
+        <td class="r">♥ 113</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 7</td>
+        <td class="r sub">12 Dec 08:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid0JPndctZ6AdYDoj4avMbXpVE1L8TGVz613t1gdKgioV5gBPqNBFqzEnksDsVtr8xBl" target="_blank" style="color:inherit; text-decoration:none; ">เปิดตัว HUAWEI Pura X Max จอพับทรงกว้าง มีกล้องเทเลโฟโต้ เตรียมเข้าไทย 
+
+เปิดตัว…</a>
+        </td>
+        <td class="r">♥ 350</td>
+        <td class="r">💬 4</td>
+        <td class="r">↗ 21</td>
+        <td class="r sub">11 Dec 17:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid0mn2gK42Pc2pXpbeDXawfU3ovFVP39osXPXiJy3XXn2L1pFZ1XxhDNmjnyVYbamoyl" target="_blank" style="color:inherit; text-decoration:none; ">LINE MAN Wongnai เข้าซื้อสตาร์ทอัพยุคบุกเบิก Health at Work เตรียมเปิดตัว LINE M…</a>
+        </td>
+        <td class="r">♥ 255</td>
+        <td class="r">💬 2</td>
+        <td class="r">↗ 37</td>
+        <td class="r sub">11 Dec 16:32 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid0yutZMia4dCBWidG9oRgi3Jdw2mucZvqHn5JyroVbvEenT88KHGM8ZuqgAkNdqK4fl" target="_blank" style="color:inherit; text-decoration:none; ">Nintendo Switch 2 ลายใหม่ ธีมเกม The Duskbloods 
+
+Nintendo ออกคอลเลกชั่นใหม่ยั่ว…</a>
+        </td>
+        <td class="r">♥ 454</td>
+        <td class="r">💬 7</td>
+        <td class="r">↗ 45</td>
+        <td class="r sub">11 Dec 14:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid075DWCT62okdV8Tcha5RK1xRfyJWwwDXydDsyZFsxjCSeLSVnNf8UPFTMDnSKUw4ul" target="_blank" style="color:inherit; text-decoration:none; ">ThaID ขึ้นแท่นแอปที่คนไทยโหลดมากที่สุดบน App Store ประจำปี 2026
+
+Apple เปิดรายชื…</a>
+        </td>
+        <td class="r">♥ 86</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 4</td>
+        <td class="r sub">11 Dec 12:34 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid03DzRkCQhDhQDiGDDe973VNrxy3ENgdWS3AhRtA3Xs1XGrkVj9H8agNQWmwkhAXfEl" target="_blank" style="color:inherit; text-decoration:none; ">เข้าไทยแล้ว IdeaPad Vibe แล็ปท็อปหลากสี น้ำหนักเบา มีพอร์ตครอบคลุม เริ่มต้น  32,…</a>
+        </td>
+        <td class="r">♥ 372</td>
+        <td class="r">💬 9</td>
+        <td class="r">↗ 54</td>
+        <td class="r sub">10 Dec 15:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid0e5oDcBpN8DHNtFqD2zMtGTxekFrZeExWpkpuhaiovfPEGBSeLRR5BLD2TJ9VvPRzl" target="_blank" style="color:inherit; text-decoration:none; ">เปิดตัว HUAWEI WATCH D3 นาฬิกาวัดความดัน ดีไซน์เพรียวบาง สวยขึ้น 
+
+แม้ HUAWEI WA…</a>
+        </td>
+        <td class="r">♥ 56</td>
+        <td class="r">💬 2</td>
+        <td class="r">↗ 8</td>
+        <td class="r sub">10 Dec 13:45 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid0gtdVNN8LKohGkWukvtf9MR3RcgJsYsD6dDxLvkWKNVJrdVRwXVHKc1TSCgZZsFddl" target="_blank" style="color:inherit; text-decoration:none; ">กีฬา - AI - ปากท้อง ติดอันดับคำค้นหาของคนไทยปี 2026 พร้อมเปิดเผยคำค้นหาใน AI Mod…</a>
+        </td>
+        <td class="r">♥ 50</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 3</td>
+        <td class="r sub">10 Dec 12:23 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid02CoDM26wdn5kRG5LvxUuhibsrZCQu5v7DzRQCrqh6HpbfCoFF2R6C1qWKZ1LDF4iLl" target="_blank" style="color:inherit; text-decoration:none; ">Insta360 เปิดตัว Snap Inspo อุปกรณ์เสริมช่วยเซลฟี่ มีไฟและขาตั้งในตัว
+
+Insta360 …</a>
+        </td>
+        <td class="r">♥ 174</td>
+        <td class="r">💬 2</td>
+        <td class="r">↗ 17</td>
+        <td class="r sub">09 Dec 13:01 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1647976933046578/" target="_blank" style="color:inherit; text-decoration:none; ">พาชม AVATR สุดล้ำที่ Motor Expo 2026 — พร้อมข้อเสนอพิเศษเฉพาะในงานนี้
+
+AVATR นำร…</a>
+        </td>
+        <td class="r">♥ 58</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 7</td>
+        <td class="r sub">09 Dec 09:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1430655982174903/" target="_blank" style="color:inherit; text-decoration:none; ">วัย 80+ ใช้ Tesla FSD ช่วยขับรถ
+
+มีเทรนด์น่าจับตาในสหรัฐฯ เมื่อ​ผู้สูงอายุวัย 80…</a>
+        </td>
+        <td class="r">♥ 86</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 3</td>
+        <td class="r sub">08 Dec 18:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid02b5w8iKNzjPNEvpT7Q9mtUM963tuNxRqqMXfWFngfB8JcCaMCphzkF7ugekd3Ja5Nl" target="_blank" style="color:inherit; text-decoration:none; ">Samsung ไทยแถลงขอโทษ เรื่องผู้พิการทางสายตาไม่สามารถเข้าถึงบริการสินเชื่อ พร้อมป…</a>
+        </td>
+        <td class="r">♥ 507</td>
+        <td class="r">💬 12</td>
+        <td class="r">↗ 53</td>
+        <td class="r sub">08 Dec 13:48 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid07F3aeh1kMqq4Lp2rayBnZBZevsxM7tphBTXMv7hCqbaTg1qH281BnUyNmP3aF891l" target="_blank" style="color:inherit; text-decoration:none; ">เปิดอินไซต์คนไทยใช้ ChatGPT ปี 2026 ชอบดูดวง ถามสูตรต้มไข่ ใช้โหมด voice ฝึกฝน เ…</a>
+        </td>
+        <td class="r">♥ 124</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 19</td>
+        <td class="r sub">08 Dec 11:54 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1473173951692087/" target="_blank" style="color:inherit; text-decoration:none; ">TEKA เครื่องครัวคุณภาพจากเยอรมนี
+
+มองหาเครื่องใช้ไฟฟ้าใหม่สำหรับครัวที่บ้าน อย่า…</a>
+        </td>
+        <td class="r">♥ 40</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 1</td>
+        <td class="r sub">07 Dec 18:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid0MoTWVidAWtpG4tfxrpWRVLemct19csWG3ik911aG2LtWnH5NqmeRVt8DHRFMqBNbl" target="_blank" style="color:inherit; text-decoration:none; ">คอนเสิร์ต BTS WORLD TOUR 'ARIRANG' IN BANGKOK วันสุดท้ายแล้ว  ชาวอาร์มี่อย่าลืมแ…</a>
+        </td>
+        <td class="r">♥ 225</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 2</td>
+        <td class="r sub">06 Dec 13:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1634696481197837/" target="_blank" style="color:inherit; text-decoration:none; ">HONGQI EHS4 รถไฟฟ้า 100% เปิดตัวในไทยแล้ว
+
+HONGQI เปิดตัวรถ EHS4 รถ B-SUV ไฟฟ้า …</a>
+        </td>
+        <td class="r">♥ 233</td>
+        <td class="r">💬 6</td>
+        <td class="r">↗ 8</td>
+        <td class="r sub">06 Dec 11:15 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid0NevsUHsyEADW6Uf64VwXg8wyL8k9PXsW8CZC5jaQKkoNJmiLVZA8RYebGN23ijayl" target="_blank" style="color:inherit; text-decoration:none; ">พรุ่งนี้มาเจอกันได้ที่บูธ AVATR ช่วง บ่ายโมงนะครับ</a>
+        </td>
+        <td class="r">♥ 734</td>
+        <td class="r">💬 2</td>
+        <td class="r">↗ 7</td>
+        <td class="r sub">05 Dec 14:11 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid02wWkim4VvcR2bhpH6bf1KpG5UUt5J3NRBSTfVzWsncCEfezML32xMHGvaNSxTAfzsl" target="_blank" style="color:inherit; text-decoration:none; ">ชมของจริง สีจริง Apple คอลเลกชั่น RED 
+
+> HomePod mini 2 ราคา 5,200 บาท  หุ้มด้ว…</a>
+        </td>
+        <td class="r">♥ 397</td>
+        <td class="r">💬 6</td>
+        <td class="r">↗ 34</td>
+        <td class="r sub">04 Dec 20:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid0zt8e4rcttykwnXAvVuUGmXfWpogsN52ymfjfiBSunHpCGzzwD5BEkpLSFeupZPMMl" target="_blank" style="color:inherit; text-decoration:none; ">Meta ขยายขอบเขตแปะป้ายคอนเทนต์ AI โดยเฉพาะภาพ AI ที่เหมือนจริงจนดูไม่ออก 
+
+Meta …</a>
+        </td>
+        <td class="r">♥ 77</td>
+        <td class="r">💬 2</td>
+        <td class="r">↗ 11</td>
+        <td class="r sub">04 Dec 15:57 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid029yQ6FLUo4dZ6j4TdSJLEiJnvJheyXVahbktVtdkiDUSWZsUeYn473yFHBZBAbf5sl" target="_blank" style="color:inherit; text-decoration:none; ">เปิดตัว Backbone Neo – PlayStation Edition จอยเกมสมาร์ทโฟน มี PlayStation Link ใ…</a>
+        </td>
+        <td class="r">♥ 422</td>
+        <td class="r">💬 7</td>
+        <td class="r">↗ 43</td>
+        <td class="r sub">04 Dec 14:28 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid09JQr4CwR4zqGEkTZbhBqQE9EHnrMwKnQ53eauhcCoWEpvaW49kpFxBxR2U1qAFjkl" target="_blank" style="color:inherit; text-decoration:none; ">เปิดตัว HONOR Play20A ราคาถูก มีจอหลังช่วยเซลฟี่ 
+.
+เปิดตัว HONOR Play20A ที่มาพ…</a>
+        </td>
+        <td class="r">♥ 46</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ 2</td>
+        <td class="r sub">04 Dec 11:50 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid0rZKCgrwGaKLhrvebPPNP8EfWDJUmLY3U3anhirDijR56yFXPLkt4Ko4uTb2ua1y7l" target="_blank" style="color:inherit; text-decoration:none; ">เปิดลิสต์ App Store Awards 2026 แอปและเกมยอดเยี่ยม รวมถึงแอปที่สร้างแรงกระเพื่อม…</a>
+        </td>
+        <td class="r">♥ 518</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 220</td>
+        <td class="r sub">04 Dec 10:43 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/2278540759545343/" target="_blank" style="color:inherit; text-decoration:none; ">รวม Gadget เด็ดแห่งปี 2026 — ดูจบมีเสียเงิน
+
+ปลายปีแล้ว เรามารวบรวม Gadget น่าซื…</a>
+        </td>
+        <td class="r">♥ 66</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 12</td>
+        <td class="r sub">03 Dec 18:01 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid03xh6RSWaDKppShFbXXBx2pg9ADzE7yKuE2GEkhtrn4LjQff8wpiyGTpfec5n1xL4l" target="_blank" style="color:inherit; text-decoration:none; ">YouTube, Apple Music, Spotify เปิดฟีเจอร์รีแคป 2026 สรุปตัวตน ผ่านการฟังเพลง-ดูค…</a>
+        </td>
+        <td class="r">♥ 104</td>
+        <td class="r">💬 3</td>
+        <td class="r">↗ 5</td>
+        <td class="r sub">03 Dec 12:13 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid07fQ71tKVPTa24T1exb99jteS9QkXQuKXaGJV6boem7J1RWvB9G9fDxbqHZkaemJxl" target="_blank" style="color:inherit; text-decoration:none; ">ใครมีแผนซื้อ gadget ด้วยงบก้อนใหญ่จากเว็บออนไลน์ต่างประเทศ แนะนำใช้ KKP Horizon …</a>
+        </td>
+        <td class="r">♥ 158</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 55</td>
+        <td class="r sub">03 Dec 11:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1637996574129856/" target="_blank" style="color:inherit; text-decoration:none; ">พาชม BMW เปิดตัวใหม่หลายรุ่น พร้อมข้อเสนอพิเศษในงาน Motor Expo 2026
+
+คลิปนี้ซู่ช…</a>
+        </td>
+        <td class="r">♥ 115</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ 10</td>
+        <td class="r sub">03 Dec 10:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1799378791175920/" target="_blank" style="color:inherit; text-decoration:none; ">พาชม ZEEKR 7GT กับ The New 009 รุ่นไฮไลท์ในงาน MOTOR EXPO 26
+
+คลิปนี้พาไปพบกับไฮ…</a>
+        </td>
+        <td class="r">♥ 103</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 13</td>
+        <td class="r sub">02 Dec 18:00 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid038GtbVJovF1oZHANvKN2hajf22AS1Y8SS8RB5QMiEXnRQfiTUb5nSX9gPviU6oGWHl" target="_blank" style="color:inherit; text-decoration:none; ">CHANGAN เปิดตัว NEVO X คอนเซปต์ห้องโดยสารใหม่ ที่แรกในโลกในงาน Motor Expo
+
+CHANG…</a>
+        </td>
+        <td class="r">♥ 92</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ -</td>
+        <td class="r sub">02 Dec 16:30 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/spin9.me/posts/pfbid05fkCdG4AF6tueM7y89XyZ9yiXELtBucXnusdCgyHJSNn4fd4HR7r9Ct4g9r35PjUl" target="_blank" style="color:inherit; text-decoration:none; ">เผยโฉม smart #2 รถเล็กสองที่นั่ง ไอคอนในตำนานของ smart
+
+smart  เผยโฉม smart #2 ร…</a>
+        </td>
+        <td class="r">♥ 241</td>
+        <td class="r">💬 29</td>
+        <td class="r">↗ 16</td>
+        <td class="r sub">02 Dec 15:14 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1125613383686059/" target="_blank" style="color:inherit; text-decoration:none; ">แนะนำหนังน่าดู สร้างจากเรื่องจริงในวงการเทค
+
+อีพีนี้มาแนะนำหนังน่าดูสามเรื่อง เป…</a>
+        </td>
+        <td class="r">♥ 57</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ -</td>
+        <td class="r sub">01 Dec 18:00 ICT</td>
+      </tr></tbody>
+    </table>
+  </div>
+  <div class="ch-section">
+    <div class="ch-header">
+      <span>📘 iPhonemod (FB) <span class="sub">(30 posts)</span></span>
+    </div>
+    <table class="tbl">
+      <thead><tr>
+        <th>Title</th><th class="r">Likes</th><th class="r">Comments</th>
+        <th class="r">Shares</th><th class="r">Posted</th>
+      </tr></thead>
+      <tbody>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid034wUkYPB46oQbLd455UidaJ65i5Kzp1VrqAqHPBNXxHBWrQCCsd73ALVFKrdEmGkbl" target="_blank" style="color:inherit; text-decoration:none; ">ผู้เล่น Mod เกม นำ iOS 27 ไปรันบนสมาร์ตโฟนในเกม GTA 6 ได้สำเร็จ
+
+แม้ตัวละครหลักอ…</a>
+        </td>
+        <td class="r">♥ 486</td>
+        <td class="r">💬 10</td>
+        <td class="r">↗ 34</td>
+        <td class="r sub">13 Dec 10:51 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid0ryLiuSygpCLvgZ2EUPb34X8TpRxocJs3H4kHajYgMWTzMbhcwWUcvgUsPwMPg4APl" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">ลือ Apple อาจยุติสายการผลิต iPhone Air อาจเปิดตัวเพียง 2 รุ่นเท่านั้น
+
+มีรายงานจ…</a>
+        </td>
+        <td class="r">♥ 341</td>
+        <td class="r">💬 29</td>
+        <td class="r">↗ 19</td>
+        <td class="r sub">13 Dec 10:20 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid0GjFDDjNKVCTFWeMMThChhqELfNGFG61JnVJax9XkR6R2PxccZYFrJNJ81D9eVWJMl" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">Apple เผยอันดับแอป และเกม iPhone ยอดดาวน์โหลดสูงสุดใน App Store ไทย ปี 2026
+
+แอป…</a>
+        </td>
+        <td class="r">♥ 2K</td>
+        <td class="r">💬 44</td>
+        <td class="r">↗ 116</td>
+        <td class="r sub">13 Dec 06:09 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid02AT8x3aYT2jJEZY2mVdZM4NfL8FwB7YXATDfeTXW6wycCDENEXRhbpiiRExVR46h3l" target="_blank" style="color:inherit; text-decoration:none; ">OpenAI เปิดตัว GPT-6.3 Astra โมเดลเรือธงใหม่ ประมวลผลเสียง และวิดีโอได้โดยตรง พร…</a>
+        </td>
+        <td class="r">♥ 249</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ 38</td>
+        <td class="r sub">12 Dec 11:32 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1185161733966149/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">iPhone 17 ใช้มามาปีกว่า ปลายปี 2026 นี้ "ยังน่าซื้อไหม?"
+
+คลิปนี้พูดคุยประสบการณ…</a>
+        </td>
+        <td class="r">♥ 111</td>
+        <td class="r">💬 3</td>
+        <td class="r">↗ 10</td>
+        <td class="r sub">11 Dec 22:08 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid0bkAAAUSH6HD8BygN3oieiod8ySze2xNWkxvkB29DVYcqDvaxjKMgqS716hQWWd1Rl" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">ชี้เป้า‼️ สินค้า​ Apple ลดราคาใน Shopee กับโปร 12.12
+*ราคาขึ้นอยู่กับส่วนลดที่ใช…</a>
+        </td>
+        <td class="r">♥ 96</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 22</td>
+        <td class="r sub">11 Dec 18:08 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/2781433118960601/" target="_blank" style="color:inherit; text-decoration:none; ">อุปกรณ์ไฟฟ้าที่ใช้ทุกวันในออฟฟิศ อยากได้ไปใช้ที่บ้าน #iMoD #Coway #เครื่องกรองน้…</a>
+        </td>
+        <td class="r">♥ 130</td>
+        <td class="r">💬 12</td>
+        <td class="r">↗ 45</td>
+        <td class="r sub">11 Dec 15:18 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/30106528529034606/" target="_blank" style="color:inherit; text-decoration:none; ">vivo X500 Pro Max ถ่ายวิดีโอเป็นยังไง, ตัว Pro ดีไหม? #iMoD #vivo #vivoX500ProMa…</a>
+        </td>
+        <td class="r">♥ 97</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 1</td>
+        <td class="r sub">11 Dec 14:22 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/4729502103952031/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">สิ่งที่ชอบใน iPad mini ชิป A20 Pro
+
+เล่าประสบการณ์การใช้ iPad mini ชิป A20 Pro ท…</a>
+        </td>
+        <td class="r">♥ 61</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 6</td>
+        <td class="r sub">11 Dec 12:02 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/4479889318939861/" target="_blank" style="color:inherit; text-decoration:none; ">แต่งจอล็อกธีมคริสต์มาสบน vivo OriginOS 7 #iMoD #Android #vivo #OriginOS7</a>
+        </td>
+        <td class="r">♥ 101</td>
+        <td class="r">💬 3</td>
+        <td class="r">↗ 19</td>
+        <td class="r sub">11 Dec 11:42 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid031C9im5FYeNMSeHRiRMJvoH7QpwSU33JLd4XmtXEZriBWBVs6cQVkeohQ6QUDzcoWl" target="_blank" style="color:inherit; text-decoration:none; ">แต่งหน้าจอล็อก vivo ให้เข้าธีมคริสต์มาสด้วยฟีเจอร์บน OriginOS 7 
+
+สวัสดีครับ อาร…</a>
+        </td>
+        <td class="r">♥ 211</td>
+        <td class="r">💬 16</td>
+        <td class="r">↗ 15</td>
+        <td class="r sub">11 Dec 11:40 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid02DQVLY313KZKDQ7tVjgVFMtt52FEYPCWLiZYMvisCeauvaqJCyMH5RzHWmjBuUSDsl" target="_blank" style="color:inherit; text-decoration:none; ">เกิดมามีเงิน อยู่บ้านใหญ่นี่ดีจัง ไม่มีความรู้ความสามารถ แก้ปัญหาไม่เป็น โกหกประ…</a>
+        </td>
+        <td class="r">♥ 11K</td>
+        <td class="r">💬 254</td>
+        <td class="r">↗ 256</td>
+        <td class="r sub">11 Dec 11:38 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid037XyG3fCVPrX84UKU48gt4sLDbsA1vu4QCsXPqTrPgHM2uyZmNkGUceNh28Fr88dzl" target="_blank" style="color:inherit; text-decoration:none; ">เอาหละ ใคร ๆ ก็เป็น รมต. ได้ แม้ความสามารถไม่มีก็ตาม 💙💙💙💙💙💙💙💙
+https://www.facebo…</a>
+        </td>
+        <td class="r">♥ 500</td>
+        <td class="r">💬 50</td>
+        <td class="r">↗ 8</td>
+        <td class="r sub">11 Dec 10:50 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid02WykGpJJXxTdhr7TQXzw5W52q8ZGo5sHUjSc7Z8vVXrdxh7vb5nQvZDLqrJfCBqE3l" target="_blank" style="color:inherit; text-decoration:none; ">Nvidia ปรับลดเงินเดือนพื้นฐานของ CEO Jensen Huang เหลือเพียง 1 ดอลลาร์ต่อปี
+
+Nvi…</a>
+        </td>
+        <td class="r">♥ 168</td>
+        <td class="r">💬 3</td>
+        <td class="r">↗ 7</td>
+        <td class="r sub">11 Dec 10:25 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid0GoqFJF4rUiw2qTC33zF3WvXSjg3647hMtn7oPYbUgFnqGcgCJeVcsFXuGuGpBHAjl" target="_blank" style="color:inherit; text-decoration:none; ">พรรคเพื่อไทย ไว้วางใจ รมต. ที่ถูกอภิปราย และบอกว่า #ไม่มีความผิดเป็นที่ประจักษ์ …</a>
+        </td>
+        <td class="r">♥ 6K</td>
+        <td class="r">💬 312</td>
+        <td class="r">↗ 216</td>
+        <td class="r sub">11 Dec 10:05 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid02Foqkze3TvP94UoEwPUYzDuEjNVUsiCNSffnK4hPPJ8WQSCo7tMD2fJetsBJWNe7Bl" target="_blank" style="color:inherit; text-decoration:none; ">vivo X500 Ultra ผ่านการรับรอง EEC เพิ่มอีกแห่ง ลุ้นเปิดตัวระดับ Global
+
+vivo ได้…</a>
+        </td>
+        <td class="r">♥ 56</td>
+        <td class="r">💬 2</td>
+        <td class="r">↗ 5</td>
+        <td class="r sub">11 Dec 09:55 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid0oKajeUYghvP6pYsx5nMQkUVhEVtdTrNW9UfhTbqHoAKjLC8z3MWNzcWwyBAc3mLKl" target="_blank" style="color:inherit; text-decoration:none; ">Grok Bot ใช้งานบน Apple Watch ได้แล้ว รองรับการโทรคุยด้วยเสียงจากข้อมือโดยตรง
+
+A…</a>
+        </td>
+        <td class="r">♥ 340</td>
+        <td class="r">💬 4</td>
+        <td class="r">↗ 57</td>
+        <td class="r sub">11 Dec 09:45 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/3382623908792742/" target="_blank" style="color:inherit; text-decoration:none; ">Bixby 2026 พูดไทยได้แล้ว เก่งแค่ไหน #iMoD #Android #Samsung #SamsungGalaxy #Bixb…</a>
+        </td>
+        <td class="r">♥ 47</td>
+        <td class="r">💬 1</td>
+        <td class="r">↗ 7</td>
+        <td class="r sub">11 Dec 09:18 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid02stXPRgzffKox3yge8zsq6vRgNtM5BC5ZcexPEcGx5ibn6CDpK2KjXPoBKFBDYu8vl" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">Apple ปล่อยโฆษณา iPhone Duo พร้อมส่งเครื่องลงหน้าร้าน Apple Store รับช่วงเทศกาลป…</a>
+        </td>
+        <td class="r">♥ 104</td>
+        <td class="r">💬 14</td>
+        <td class="r">↗ 5</td>
+        <td class="r sub">11 Dec 09:15 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid031e9ES5EokvkmqmDKbKV7bQ3R44QKVXCGu82yKnZKeJXuC5oijQFrHXsPL7Y4RszFl" target="_blank" style="color:inherit; text-decoration:none; ">พรรครวมไทยสร้างชาติ ถอนตัวจากพรรคร่วมรัฐบาลแล้ว</a>
+        </td>
+        <td class="r">♥ 604</td>
+        <td class="r">💬 31</td>
+        <td class="r">↗ 12</td>
+        <td class="r sub">11 Dec 09:15 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid0vT3xwmyRWoBTuurfhoS7DmX5GngzZ3FER1T3GfThyZeCRQchQAbDwucPuyMPCXpJl" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">ลือ Apple อาจเปิดตัว iPhone ระดับไฮเอนด์ปี 2027 ถึง 4 รุ่น มีทั้งจอโค้งสี่ด้าน แ…</a>
+        </td>
+        <td class="r">♥ 691</td>
+        <td class="r">💬 12</td>
+        <td class="r">↗ 33</td>
+        <td class="r sub">11 Dec 08:58 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid02nbeMBRq4nKXnKSzDiX1ubGA5BQpZ4G81odYueYSCMj9si33KGherC6vBL1iJsjytl" target="_blank" style="color:inherit; text-decoration:none; ">iDroid โปรเจกต์โอเพนซอร์สใหม่ รัน iOS 27 บนสมาร์ตโฟน Android ได้ ในรูปแบบแอปพลิเ…</a>
+        </td>
+        <td class="r">♥ 127</td>
+        <td class="r">💬 4</td>
+        <td class="r">↗ 13</td>
+        <td class="r sub">11 Dec 06:59 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid025PN1jdwoZG23K3xgQ2qPA5zUNA6NdsXDnvLPdjdtFDeL4ThVqExX7U8NVYg8FsgMl" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">iPhone Duo ผ่านการทดสอบพับทะลุ 1 ล้านครั้ง หน้าจอยังทำงานได้ปกติ
+
+CNET ทำการทดสอ…</a>
+        </td>
+        <td class="r">♥ 599</td>
+        <td class="r">💬 51</td>
+        <td class="r">↗ 12</td>
+        <td class="r sub">11 Dec 06:43 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid02qCFC4ucH1D11AXvTNpdYiJ4k2RZGqgSSHT8opjtP2GLyhgNyGV2oLMYjx7ZmeFu9l" target="_blank" style="color:inherit; text-decoration:none; ">ทำผิด แต่เพื่อชาติว่างั้น จะโหนไปถึงไหน คนดีๆ ที่ไหนรู้ว่าทำผิดแล้วทำต่อ
+โกง=ผิด…</a>
+        </td>
+        <td class="r">♥ 955</td>
+        <td class="r">💬 76</td>
+        <td class="r">↗ 18</td>
+        <td class="r sub">10 Dec 21:27 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid02wKqJUo2TmxHvQNtKmrog6Nv1EUsyag494AVH67HACKrkctWNGFjH5edvtSeKv8E4l" target="_blank" style="color:inherit; text-decoration:none; ">ค. รับ💙</a>
+        </td>
+        <td class="r">♥ 973</td>
+        <td class="r">💬 21</td>
+        <td class="r">↗ 35</td>
+        <td class="r sub">10 Dec 21:17 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid02QH4uR1CdtVEzvucDDwvHNVCTWbewoAn53RaSLPsv4hgaf68pvDMzinuJ98kuxHgEl" target="_blank" style="color:inherit; text-decoration:none; ">ผลงานตามความรู้ความสามารถ!!
+น้องๆ จงอย่าเอาเป็นแบบอย่าง 
+
+เค้าไม่ได้ถามเรื่องควา…</a>
+        </td>
+        <td class="r">♥ 1K</td>
+        <td class="r">💬 47</td>
+        <td class="r">↗ 16</td>
+        <td class="r sub">10 Dec 20:38 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/reel/1026485403214387/" target="_blank" style="color:inherit; text-decoration:none; font-weight:600; color:#ff9800;">iPhone Air กลับมานิยม ในช่วงปลายปี 2026 — ผ่านมาปีกว่า คนเริ่มซื้อเฉย
+
+ทำไม iPho…</a>
+        </td>
+        <td class="r">♥ 295</td>
+        <td class="r">💬 19</td>
+        <td class="r">↗ 26</td>
+        <td class="r sub">10 Dec 19:12 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid0WQ7Nws71cLi1G6k63EHkSSbwib5daNBEwLZCL4obVgFvj6o4tfJVBp79RaFqiBn7l" target="_blank" style="color:inherit; text-decoration:none; ">สวัสดี เรามาจากอนาคต 🧡🧡🧡🧡 
+#THAiPassport</a>
+        </td>
+        <td class="r">♥ 4K</td>
+        <td class="r">💬 59</td>
+        <td class="r">↗ 17</td>
+        <td class="r sub">10 Dec 17:43 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid0o1LvidWKfhEch7zDnNqgJtjqZybF3KyakpA1tg3FF25hckS6xrtc3k1aHz3WcFL8l" target="_blank" style="color:inherit; text-decoration:none; ">Samsung เปิดตัว SSD P7 Wanderer แม่เหล็กในตัว
+
+Samsung เปิดตัว Portable SSD P7 W…</a>
+        </td>
+        <td class="r">♥ 196</td>
+        <td class="r">💬 3</td>
+        <td class="r">↗ 6</td>
+        <td class="r sub">10 Dec 17:09 ICT</td>
+      </tr>
+      <tr>
+        <td style="max-width:300px;">
+          <a href="https://www.facebook.com/iPhonemod/posts/pfbid0325hTSjVAqScqan8SKHNFraF7uNjEhhiWAWxwFb8F5w3XPvLmf8Wrn1CnvpnnYC8Hl" target="_blank" style="color:inherit; text-decoration:none; ">Google เปิดตัว Gemini Agent สำหรับธุรกิจ พร้อม Minis ช่วยจัดการงานประจำของบุคคล …</a>
+        </td>
+        <td class="r">♥ 43</td>
+        <td class="r">💬 -</td>
+        <td class="r">↗ 7</td>
+        <td class="r sub">10 Dec 16:52 ICT</td>
+      </tr></tbody>
+    </table>
+  </div></div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const labels = ["\u0e04\u0e23\u0e39\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e2a\u0e2d\u0e19\u0e14\u0e35", "Droidsans", "\u0e40\u0e2d\u0e01\u0e27\u0e34\u0e17\u0e22\u0e4c", "\u0e2d\u0e32\u0e15\u0e35\u0e4b\u0e23\u0e35\u0e27\u0e34\u0e27", "iPhone iOS Thailand", "Spin9", "iPhonemod (FB)"];
+  const views  = [532548, 461122, 178270, 151700, 0, 0, 0];
+  const viral  = [18, 10, 20, 8, 0, 0, 0];
+  const ctx = document.getElementById('chChart');
+  if (!ctx || !labels.length) return;
+  const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+  const textColor = isDark ? '#aeaeb2' : '#888888';
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: 'Avg views',
+          data: views,
+          backgroundColor: 'rgba(220,38,38,0.15)',
+          borderColor: 'rgba(220,38,38,0.75)',
+          borderWidth: 1.5,
+          borderRadius: 4,
+          yAxisID: 'y',
+        },
+        {
+          label: 'Viral count',
+          data: viral,
+          type: 'line',
+          borderColor: 'rgba(245,158,11,0.9)',
+          backgroundColor: 'rgba(245,158,11,0.1)',
+          borderWidth: 2,
+          pointRadius: 5,
+          pointBackgroundColor: 'rgba(245,158,11,0.9)',
+          fill: false,
+          yAxisID: 'y2',
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { color: textColor, font: { size: 11 }, boxWidth: 12, padding: 12 }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) {
+              const v = ctx.raw;
+              if (ctx.dataset.label === 'Avg views') {
+                if (v >= 1e6) return 'Avg: ' + (v/1e6).toFixed(1) + 'M views';
+                if (v >= 1e3) return 'Avg: ' + (v/1e3).toFixed(0) + 'K views';
+                return 'Avg: ' + v + ' views';
+              }
+              return 'Viral: ' + v;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          grid: { color: gridColor },
+          ticks: {
+            color: textColor, font: { size: 11 },
+            callback: function(v) {
+              if (v >= 1e6) return (v/1e6).toFixed(1)+'M';
+              if (v >= 1e3) return (v/1e3).toFixed(0)+'K';
+              return v;
+            }
+          }
+        },
+        y2: {
+          position: 'right',
+          grid: { display: false },
+          ticks: { color: textColor, font: { size: 11 }, stepSize: 1 },
+          title: { display: true, text: 'Viral', color: textColor, font: { size: 10 } }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { color: textColor, font: { size: 11 } }
+        }
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
