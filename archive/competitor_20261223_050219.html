@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competitor Briefing · 23 Dec 05:02 ICT</title>
+<style>
+:root {
+  --bg:     #ffffff; --bg2: #f7f7f7; --bg3: #efefef;
+  --text:   #111111; --t2:  #555555; --t3:  #999999;
+  --border: #e4e4e4;
+  --red:    #dc2626; --red-bg: #fef2f2;
+  --amber:  #b45309; --amber-bg: #fffbeb;
+  --blue:   #1d4ed8; --blue-bg: #eff6ff;
+  --green:  #15803d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#1c1c1e; --bg2:#2c2c2e; --bg3:#3a3a3c;
+    --text:#f2f2f7; --t2:#aeaeb2; --t3:#636366;
+    --border:#38383a;
+    --red:#f87171; --red-bg:#3b1212;
+    --amber:#fbbf24; --amber-bg:#3b2a00;
+    --blue:#60a5fa; --blue-bg:#1e3a5f;
+    --green:#86efac;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+     background:var(--bg);color:var(--text);font-size:14px;line-height:1.55;}
+.wrap{max-width:980px;margin:0 auto;padding:2rem 1.25rem;}
+a{color:inherit;text-decoration:none;}
+a:hover{color:var(--blue);}
+
+/* Header */
+.hdr{display:flex;justify-content:space-between;align-items:baseline;
+     padding-bottom:1rem;border-bottom:1px solid var(--border);margin-bottom:1.75rem;}
+.hdr h1{font-size:17px;font-weight:600;}
+.hdr .meta{font-size:12px;color:var(--t3);text-align:right;}
+
+/* Metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:2rem;}
+.mc{background:var(--bg2);border-radius:10px;padding:14px 16px;}
+.mc .lbl{font-size:11px;color:var(--t3);margin-bottom:4px;}
+.mc .val{font-size:24px;font-weight:600;}
+.mc.red .val{color:var(--red);}
+.mc.amb .val{color:var(--amber);}
+
+/* Section */
+.sec{margin-bottom:2.25rem;}
+.sec-title{font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;
+           letter-spacing:.07em;margin-bottom:.9rem;display:flex;align-items:center;gap:6px;}
+
+/* Viral */
+.viral-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.viral-card{background:var(--bg2);border-radius:10px;padding:14px;
+            border-left:3px solid var(--red);}
+.viral-meta{font-size:11px;color:var(--t3);margin-bottom:5px;}
+.viral-title{font-size:13px;font-weight:500;margin-bottom:8px;
+             display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.viral-stats{display:flex;gap:12px;font-size:12px;color:var(--t2);}
+.views-num{font-size:15px;font-weight:700;color:var(--red);}
+
+/* Chart */
+.chart-wrap{height:200px;margin-bottom:1.25rem;}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.tbl th{text-align:left;padding:7px 10px;font-size:11px;font-weight:700;
+        color:var(--t3);border-bottom:1px solid var(--border);
+        text-transform:uppercase;letter-spacing:.05em;}
+.tbl td{padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.r{text-align:right;}
+.sub{font-size:11px;color:var(--t3);}
+
+/* Two columns */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.two-col>*{min-width:0;overflow:hidden;}
+
+/* News */
+.src-label{font-size:12px;font-weight:600;color:var(--t2);margin:10px 0 6px;}
+.news-list{display:flex;flex-direction:column;gap:4px;}
+.news-item{display:flex;flex-direction:column;gap:2px;
+           padding:8px 10px;background:var(--bg2);border-radius:8px;}
+.news-title{font-size:13px;word-break:break-word;overflow-wrap:break-word;line-height:1.45;}
+.news-title-th{font-size:11px;color:var(--t2);line-height:1.4;word-break:break-word;}
+.news-meta{font-size:11px;color:var(--t3);}
+
+/* Blacklist tags */
+.tag{display:inline-block;background:var(--amber-bg);color:var(--amber);
+     font-size:11px;padding:3px 9px;border-radius:99px;margin:3px 3px 3px 0;}
+.tag-box{padding:12px;background:var(--bg2);border-radius:10px;}
+
+/* Angle tips */
+.angle-box{display:flex;flex-direction:column;gap:4px;margin-top:0;}
+.angle-tip{font-size:12px;color:var(--t2);padding:7px 10px;
+           background:var(--blue-bg);border-radius:8px;line-height:1.4;}
+
+/* Per-channel */
+.ch-section{margin-bottom:1.25rem;}
+.ch-header{display:flex;justify-content:space-between;align-items:center;
+           padding:8px 12px;background:var(--bg2);border-radius:8px;
+           font-size:13px;font-weight:600;margin-bottom:6px;}
+
+/* Data range legend */
+.data-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.75rem;
+             padding:10px 14px;background:var(--bg2);border-radius:10px;}
+.dl-item{font-size:11px;color:var(--t2);}
+.dl-item strong{color:var(--text);}
+.dl-sep{color:var(--border);font-size:11px;align-self:center;}
+
+/* Errors */
+.err-box{background:var(--red-bg);border:1px solid #fca5a5;
+         border-radius:8px;padding:12px;}
+.err-item{font-size:12px;color:var(--red);padding:2px 0;}
+
+@media(max-width:640px){
+  .metrics{grid-template-columns:repeat(2,1fr);}
+  .viral-grid{grid-template-columns:1fr;}
+  .two-col{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">  <div><h1>📊 Competitor Briefing</h1>  <span class="meta" style="font-size:11px; color:var(--t3);">full_scan_20261223_050118</span></div>  <div class="meta"><strong style="font-size:13px;">Full Scan</strong><br>23 Dec 05:02 ICT ICT</div></div>
+
+<div class="data-legend">  <span class="dl-item">🗓️ <strong>Scrape ล่าสุด:</strong> 23 Dec 05:02 ICT ICT</span>  <span class="dl-sep">·</span>  <span class="dl-item">📡 <strong>Posts ครอบคลุม:</strong> 21 Dec – 22 Dec 2026</span>  <span class="dl-sep">·</span>  <span class="dl-item">🔥 <strong>Viral window:</strong> 24 ชม. ล่าสุด (ไม่มีข้อมูล)</span>  <span class="dl-sep">·</span>  <span class="dl-item">🔍 <strong>Deep Dive:</strong> 7 วันล่าสุด (ไม่มีข้อมูล)</span>  <span class="dl-sep">·</span>  <span class="dl-item">🌐 <strong>EN News:</strong> 48 ชม. ล่าสุด (21 Dec – 22 Dec 2026)</span></div>
+
+<div class="metrics">  <div class="mc"><div class="lbl">Posts scraped (total)</div><div class="val">90</div></div>  <div class="mc red">    <div class="lbl">Viral Alerts <span style="font-size:10px;font-weight:400;">(24 ชม. ล่าสุด)</span></div>    <div class="val">0</div>    <div style="font-size:10px;color:var(--t3);margin-top:3px;">วิดีโอคู่แข่งที่กำลัง viral → ดู format แล้วทำต่างมุม</div>  </div>  <div class="mc"><div class="lbl">Channels</div><div class="val">4</div></div>  <div class="mc amb">    <div class="lbl">EN Headlines</div>    <div class="val">80</div>    <div style="font-size:10px;color:var(--t3);margin-top:3px;">MacRumors · 9to5Mac · AppleInsider — สัญญาณล่วงหน้าก่อน TH media 12-24h</div>  </div></div>
+
+<div class="sec">  <div class="sec-title">🔥 Viral Alerts — 24 ชม. ล่าสุด    <span style="font-size:10px; color:var(--red); font-weight:400;">วัดจาก 2 เกณฑ์: (1) views ≥ 100K ใน 48h และ/หรือ (2) views > 5× avg ของช่องนั้นใน 30 วัน — ผ่านอย่างน้อย 1 ข้อถือว่า viral</span></div>  <p style="font-size:12px;color:var(--t2);margin-bottom:10px;line-height:1.6;">    วิดีโอที่ algorithm กำลังปล่อย — <strong>ใช้ทำอะไร:</strong>     ดู hook · format · duration ที่ได้ผล แล้วสร้าง 3-5 วิดีโอใหม่ในมุมต่าง     (ไม่ copy ตรงๆ) · ส่งต่อ Viral Forensics Agent เพื่อถอด pattern อัตโนมัติ  </p>  <p style="color:#999; font-size:13px; padding:12px 0;">ยังไม่มี viral alerts ในรอบนี้ (threshold: 100K views)</p></div>
+
+<div class="sec">  <div class="sec-title">📊 Channel Performance — Thai Competitors</div>  <div class="chart-wrap"><canvas id="chChart"></canvas></div>  <p style="color:#999; font-size:13px;">ไม่มีข้อมูล channel stats</p></div>
+
+<div class="two-col sec">  <div>    <div class="sec-title">🌐 EN News Headlines      <span style="font-size:10px;color:var(--t3);font-weight:400;">MacRumors · 9to5Mac · AppleInsider</span>    </div>    <p style="font-size:11px;color:var(--t3);margin-bottom:8px;line-height:1.5;">      ข่าว Apple จากอเมริกา — มาก่อน TH media 12-24h · ใช้เป็น content source สำหรับ cluster_rumor + cluster_business    </p>    <p class="src-label">MacRumors</p><div class="news-list">
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/22/apple-revised-ios-27-4-beta/" target="_blank" class="news-title">Apple Seeds Revised First Betas of iOS 27.4 and More</a>
+        <span class="news-title-th">Apple ปล่อยตัวทดสอบ Beta แรกของ iOS 27.4 และอื่น ๆ ที่ปรับปรุงใหม่</span>
+        <span class="news-meta">22 Dec 07:49 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/22/18-new-apple-products-coming-next-year/" target="_blank" class="news-title">Apple Expected to Release These 18 New Products Next Year</a>
+        <span class="news-title-th">คาด Apple เตรียมเปิดตัว 18 ผลิตภัณฑ์ใหม่ในปีหน้า</span>
+        <span class="news-meta">22 Dec 05:31 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/22/things-3-adds-mcp-support-on-iphone-ipad-and-mac/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Things 3 Adds MCP Support on iPhone, iPad, and Mac</a>
+        <span class="news-title-th">Things 3 รองรับ MCP บน iPhone, iPad และ Mac</span>
+        <span class="news-meta">22 Dec 05:00 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/22/linux-beta-supports-macbook-neo-and-m6/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">New Linux Beta Supports MacBook Neo and M6 Macs</a>
+        <span class="news-title-th">Linux เบต้าใหม่รองรับ MacBook Neo และ Mac ชิป M6</span>
+        <span class="news-meta">22 Dec 04:15 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/22/apple-christmas-shipping-deadline/" target="_blank" class="news-title">Apple's Christmas Gift Shipping Deadline Is Today</a>
+        <span class="news-title-th">กำหนดจัดส่งของขวัญวันคริสต์มาสจาก Apple คือวันนี้</span>
+        <span class="news-meta">22 Dec 03:37 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/22/apple-app-store-violations-on-website/" target="_blank" class="news-title">Apple Forced to Declare App Store Violations on Its Own Website</a>
+        <span class="news-title-th">Apple ถูกบังคับให้ประกาศความผิด App Store บนเว็บไซต์ของตนเอง</span>
+        <span class="news-meta">22 Dec 03:31 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/22/apple-music-shares-2027-super-bowl-teaser/" target="_blank" class="news-title">Apple Music Shares Super Bowl LXI Halftime Show Teaser</a>
+        <span class="news-title-th">Apple Music ปล่อยทีเซอร์การแสดงช่วงพักครึ่ง Super Bowl LXI</span>
+        <span class="news-meta">22 Dec 02:49 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/22/apple-appears-to-have-ended-ios-26-updates/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Apple Appears to Have Ended iOS 26 Security Updates for iPhones</a>
+        <span class="news-title-th">Apple น่าจะยุติการอัปเดตความปลอดภัย iOS 26 สำหรับ iPhone แล้ว</span>
+        <span class="news-meta">22 Dec 02:29 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/22/the-macrumors-show-subscriptions/" target="_blank" class="news-title">The MacRumors Show Now Available Ad-Free With Bonus Episodes</a>
+        <span class="news-title-th">รายการ The MacRumors Show เปิดให้ฟังแบบไม่มีโฆษณาพร้อมตอนพิเศษ</span>
+        <span class="news-meta">22 Dec 02:12 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/22/apple-pay-adds-installment-plans-in-the-uae/" target="_blank" class="news-title">Apple Pay Adds Installment Plans in the UAE</a>
+        <span class="news-title-th">Apple Pay เพิ่มแผนการผ่อนชำระในสหรัฐ Arab Emirates</span>
+        <span class="news-meta">22 Dec 01:51 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/22/apple-tests-reversing-photos-order/" target="_blank" class="news-title">Apple Tests Reversing the Order of Photos in Your Library</a>
+        <span class="news-title-th">Apple ทดสอบสลับลำดับรูปภาพในคลังภาพของคุณ</span>
+        <span class="news-meta">22 Dec 01:18 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/22/arc-browser-shuts-down-today/" target="_blank" class="news-title">Arc Browser for Mac and Windows Shuts Down Today</a>
+        <span class="news-title-th">เบราว์เซอร์ Arc สำหรับ Mac และ Windows ปิดตัวลงวันนี้</span>
+        <span class="news-meta">21 Dec 22:00 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/21/meta-muse-network/" target="_blank" class="news-title">Your Meta Muse Can Now Make Plans With Your Friend's Muse</a>
+        <span class="news-title-th">Meta Muse ของคุณสามารถนัดหมายกับ Muse ของเพื่อนคุณได้แล้ว</span>
+        <span class="news-meta">21 Dec 13:43 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/21/apple-2026-product-of-the-year/" target="_blank" class="news-title">Apple's 2026 Product of the Year</a>
+        <span class="news-title-th">ผลิตภัณฑ์แห่งปี 2026 ของ Apple</span>
+        <span class="news-meta">21 Dec 10:04 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/21/anthropic-claude-opus-5-6/" target="_blank" class="news-title">Anthropic's New Claude Models Can Design 3D Objects</a>
+        <span class="news-title-th">โมเดล Claude ใหม่ของ Anthropic สามารถออกแบบวัตถุ 3 มิติได้</span>
+        <span class="news-meta">21 Dec 09:34 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/" target="_blank" class="news-title">Update Now: iOS 27.3.1 Fixes Flaw Possibly Used in Attacks</a>
+        <span class="news-title-th">อัปเดตด่วน: iOS 27.3.1 แก้ไขช่องโหว่ที่อาจถูกใช้ในการโจมตี</span>
+        <span class="news-meta">21 Dec 08:54 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/21/apple-releases-macos-golden-gate-27-3-1/" target="_blank" class="news-title">Apple Releases macOS Golden Gate 27.3.1</a>
+        <span class="news-title-th">Apple ปล่อย macOS Golden Gate 27.3.1</span>
+        <span class="news-meta">21 Dec 07:43 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/21/apple-releases-ios-27-3-1-with-bug-fixes/" target="_blank" class="news-title">Apple Releases iOS 27.3.1 With Security Fixes</a>
+        <span class="news-title-th">Apple ปล่อย iOS 27.3.1 พร้อมแพตช์ความปลอดภัย</span>
+        <span class="news-meta">21 Dec 07:38 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/21/anti-bbc-protest-song-returns-to-apple-music/" target="_blank" class="news-title">Anti-BBC Protest Song Returns to Apple Music After Two-Day Absence</a>
+        <span class="news-title-th">เพลงประท้วง Anti-BBC กลับมาบน Apple Music หลังหายไปสองวัน</span>
+        <span class="news-meta">21 Dec 04:58 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.macrumors.com/2026/12/21/iphone-18-to-drop-sculpted-glass-back/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">iPhone 18 Rumored to Drop Sculpted Glass Back to Cut Costs</a>
+        <span class="news-title-th">ลือ iPhone 18 จะถอดฝาหลังกระจกแกะลายออกเพื่อลดต้นทุน</span>
+        <span class="news-meta">21 Dec 04:15 ET</span>
+      </div></div><p class="src-label">9to5Mac</p><div class="news-list">
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/ios-27-3-enhanced-safety-alerts-canada/" target="_blank" class="news-title">Apple expands Enhanced Safety Alerts to Canada with iOS 27.3</a>
+        <span class="news-title-th">Apple ขยายการแจ้งเตือนความปลอดภัยขั้นสูงไปยังแคนาดาด้วย iOS 27.3</span>
+        <span class="news-meta">22 Dec 11:00 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/iphone-duo-apple-arcade-game-updates/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">iPhone Duo keeps getting better with these Apple Arcade game updates</a>
+        <span class="news-title-th">iPhone Duo ดีขึ้นเรื่อย ๆ ด้วยการอัปเดตเกม Apple Arcade เหล่านี้</span>
+        <span class="news-meta">22 Dec 10:48 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/ios-27-3-1-iphone-backup-flaw/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">iOS 27.3.1 fixes iPhone flaw linked to ‘extremely sophisticated attack’</a>
+        <span class="news-title-th">iOS 27.3.1 แก้ไขข้อบกพร่องบน iPhone ที่เชื่อมโยงกับการโจมตีขั้นสูง</span>
+        <span class="news-meta">22 Dec 10:43 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/apple-news-subscribers-just-got-a-new-perk-with-macos-27-3/" target="_blank" class="news-title">Apple News+ subscribers just got a new perk with macOS 27.3</a>
+        <span class="news-title-th">สมาชิก Apple News+ ได้รับสิทธิประโยชน์ใหม่กับ macOS 27.3</span>
+        <span class="news-meta">22 Dec 10:39 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/siri-ai-homepod-smart-home-accessories/" target="_blank" class="news-title">Siri AI on HomePod comes with a catch for some smart home accessories</a>
+        <span class="news-title-th">Siri AI บน HomePod มีข้อจำกัดสำหรับอุปกรณ์สมาร์ทโฮมบางรุ่น</span>
+        <span class="news-meta">22 Dec 10:21 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/chatgpt-microsoft-office-shared-history/" target="_blank" class="news-title">OpenAI brings shared ChatGPT history to Microsoft Office</a>
+        <span class="news-title-th">OpenAI นำประวัติ ChatGPT ที่แชร์ได้มาสู่ Microsoft Office</span>
+        <span class="news-meta">22 Dec 09:27 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/ios-27-lets-you-use-two-iphones-with-the-same-phone-number/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">iOS 27 lets you use two iPhones with the same phone number</a>
+        <span class="news-title-th">iOS 27 ให้คุณใช้ iPhone สองเครื่องด้วยเบอร์โทรศัพท์เดียวกันได้</span>
+        <span class="news-meta">22 Dec 09:21 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/apple-ordered-to-publicly-acknowledge-app-store-violations-in-south-korea/" target="_blank" class="news-title">Apple ordered to publicly acknowledge App Store violations in South Korea</a>
+        <span class="news-title-th">Apple ถูกสั่งให้ประกาศยอมรับความผิดของ App Store ต่อสาธารณะในเกาหลีใต้</span>
+        <span class="news-meta">22 Dec 09:20 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/claude-saved-logins-iphone-mac/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Claude can now sign in to websites for you on iPhone and Mac</a>
+        <span class="news-title-th">ตอนนี้ Claude สามารถเข้าสู่ระบบเว็บไซต์แทนคุณบน iPhone และ Mac ได้แล้ว</span>
+        <span class="news-meta">22 Dec 09:07 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/lm-studio-brings-its-agentic-ai-app-bionic-to-the-iphone-and-ipad/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">LM Studio brings its agentic AI app Bionic to the iPhone and iPad</a>
+        <span class="news-title-th">LM Studio นำ Bionic แอป AI แบบเอเจนต์มาสู่ iPhone และ iPad</span>
+        <span class="news-meta">22 Dec 08:55 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/ios-27-3-makes-apple-photos-more-transparent-about-ai-heres-whats-new/" target="_blank" class="news-title">iOS 27.3 makes Apple Photos more transparent about AI, here’s what’s new</a>
+        <span class="news-title-th">iOS 27.3 ทำให้แอป Apple Photos โปร่งใสเกี่ยวกับ AI มากขึ้น นี่คือสิ่งใหม่</span>
+        <span class="news-meta">22 Dec 08:15 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/apple-rolls-out-updated-macos-27-4-beta-1-plus-new-betas-for-older-macos-versions/" target="_blank" class="news-title">Apple rolls out updated macOS 27.4 beta 1, plus new betas for older macOS versions</a>
+        <span class="news-title-th">Apple ปล่อย macOS 27.4 beta 1 ที่อัปเดตแล้ว พร้อมเบต้าสำหรับ macOS เวอร์ชันเก่า</span>
+        <span class="news-meta">22 Dec 07:57 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/apple-releases-ios-27-4-revised-beta-1-for-iphone-plus-more/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Apple releases iOS 27.4 revised beta 1 for iPhone, plus more</a>
+        <span class="news-title-th">Apple ปล่อย iOS 27.4 beta 1 ฉบับปรับปรุงสำหรับ iPhone และอื่น ๆ</span>
+        <span class="news-meta">22 Dec 07:44 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/iphone-air-2-is-coming-heres-everything-we-know-so-far/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">iPhone Air 2 is coming, here’s everything we know so far</a>
+        <span class="news-title-th">iPhone Air 2 กำลังมา รวมทุกสิ่งที่เราเรารู้จนถึงตอนนี้</span>
+        <span class="news-meta">22 Dec 07:29 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/grok-bot-imessage-group-chats/" target="_blank" class="news-title">Grok Bot comes to iMessage with support for group chats</a>
+        <span class="news-title-th">Grok Bot มาสู่ iMessage พร้อมรองรับการแชทกลุ่ม</span>
+        <span class="news-meta">22 Dec 07:19 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/security-bite-podcast-a-peak-into-todays-infostealers-and-how-dadbod-catches-them-with-stuart-ashenbrenner-part-1/" target="_blank" class="news-title">Security Bite Podcast: A peak into today’s infostealers and how DADBOD catches them, with Stuart Ashenbrenner (Part 1)</a>
+        <span class="news-title-th">พอดแคสต์ Security Bite: เจาะลึกภัยขโมยข้อมูลและวิธีที่ DADBOD จัดการ โดย Stuart Ashenbrenner (ตอนที่ 1)</span>
+        <span class="news-meta">22 Dec 06:13 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/heres-everything-new-apple-tv-has-coming-in-january-2/" target="_blank" class="news-title">Here’s everything new Apple TV has coming in January</a>
+        <span class="news-title-th">รวมสิ่งใหม่ทั้งหมดที่ Apple TV จะปล่อยในเดือนมกราคม</span>
+        <span class="news-meta">22 Dec 05:36 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/deals-apple-watch-series-12-airpods-macbook-find-my/" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Deals: Apple Watch Series 12 $90 off, AirPods $89, MacBook up to $500 off, Find My gear, more</a>
+        <span class="news-title-th">ดีลเด็ด: Apple Watch Series 12 ลด 90 ดอลลาร์, AirPods 89 ดอลลาร์, MacBook ลดสูงสุด 500 ดอลลาร์ และอื่น ๆ</span>
+        <span class="news-meta">22 Dec 05:28 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/things-3-26-chatgpt-claude-mcp/" target="_blank" class="news-title">Things 3.26 lets ChatGPT and Claude manage your to-dos on Mac</a>
+        <span class="news-title-th">Things 3.26 ให้ ChatGPT และ Claude จัดการงานที่ต้องทำของคุณบน Mac</span>
+        <span class="news-meta">22 Dec 05:00 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://9to5mac.com/2026/12/22/apple-health-keeps-evolving-heres-whats-new-and-coming-next/" target="_blank" class="news-title">Apple Health keeps evolving, here’s what’s new and coming next</a>
+        <span class="news-title-th">Apple Health พัฒนาต่อเนื่อง นี่คือสิ่งใหม่และสิ่งที่กำลังจะมา</span>
+        <span class="news-meta">22 Dec 04:58 ET</span>
+      </div></div><p class="src-label">AppleInsider</p><div class="news-list">
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/dont-let-claude-save-your-website-passwords-even-though-it-can?utm_source=rss" target="_blank" class="news-title">Don't let Claude save your website passwords even though it can</a>
+        <span class="news-title-th">อย่าปล่อยให้ Claude บันทึกรหัสผ่านเว็บไซต์ของคุณ แม้ว่ามันจะทำได้ก็ตาม</span>
+        <span class="news-meta">22 Dec 10:07 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/apple-boots-out-revised-first-betas-for-ios-274-macos-274?utm_source=rss" target="_blank" class="news-title">Revised first betas arrive for iOS 27.4, macOS 27.4</a>
+        <span class="news-title-th">เบต้าแรกฉบับปรับปรุงมาถึงแล้วสำหรับ iOS 27.4 และ macOS 27.4</span>
+        <span class="news-meta">22 Dec 08:05 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/if-you-want-an-iphone-or-macbook-pro-soon-be-prepared-to-compromise?utm_source=rss" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">If you want an iPhone or MacBook Pro soon, be prepared to compromise</a>
+        <span class="news-title-th">หากคุณต้องการซื้อ iPhone หรือ MacBook Pro เร็ว ๆ นี้ จงเตรียมใจยอมรับข้อแลกเปลี่ยน</span>
+        <span class="news-meta">22 Dec 05:57 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/apple-fitness-could-let-users-create-custom-workout-cards-with-photos-and-stats?utm_source=rss" target="_blank" class="news-title">Apple Fitness could let users create custom workout cards with photos and stats</a>
+        <span class="news-title-th">Apple Fitness อาจให้ผู้ใช้สร้างการ์ดออกกำลังกายเองพร้อมรูปภาพและสถิติ</span>
+        <span class="news-meta">22 Dec 05:50 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/aurora-silicon-beta-brings-linux-to-every-apple-silicon-generation?utm_source=rss" target="_blank" class="news-title">Aurora Silicon beta brings Linux to every Apple Silicon generation</a>
+        <span class="news-title-th">Aurora Silicon เบต้า นำ Linux มาสู่ Apple Silicon ทุกรุ่น</span>
+        <span class="news-meta">22 Dec 05:22 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/you-can-still-grab-apple-watch-deals-from-just-179?utm_source=rss" target="_blank" class="news-title">You can still grab Apple Watch deals from just $179</a>
+        <span class="news-title-th">คุณยังสามารถหาซื้อดีล Apple Watch ได้ในราคาเริ่มต้นเพียง 179 ดอลลาร์</span>
+        <span class="news-meta">22 Dec 04:54 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/treat-your-iphone-duo-like-a-2000-computer-and-youll-be-fine?utm_source=rss" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Treat your iPhone Duo like a $2000 computer, and you'll be fine</a>
+        <span class="news-title-th">ปฏิบัติต่อ iPhone Duo เหมือนคอมพิวเตอร์ราคา 2,000 ดอลลาร์ แล้วคุณจะปลอดภัย</span>
+        <span class="news-meta">22 Dec 04:31 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/south-korean-app-store-giving-users-notice-that-apple-broke-the-law?utm_source=rss" target="_blank" class="news-title">South Korean App Store giving users notice that Apple broke the law</a>
+        <span class="news-title-th">App Store เกาหลีใต้แจ้งเตือนผู้ใช้ว่า Apple ทำผิดกฎหมาย</span>
+        <span class="news-meta">22 Dec 04:09 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/apple-music-may-get-instagram-stories-style-previews-for-albums-and-playlists?utm_source=rss" target="_blank" class="news-title">Apple Music may get Instagram Stories-style previews for albums and playlists</a>
+        <span class="news-title-th">Apple Music อาจมีตัวอย่างอัลบั้มและเพลย์ลิสต์สไตล์ Instagram Stories</span>
+        <span class="news-meta">22 Dec 04:08 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/severance-playing-cards-let-you-play-with-lumons-numbers?utm_source=rss" target="_blank" class="news-title">Severance playing cards let you play with Lumon’s numbers</a>
+        <span class="news-title-th">ไพ่ Severance ให้คุณเล่นสนุกกับตัวเลขของ Lumon</span>
+        <span class="news-meta">22 Dec 02:55 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/jay-zs-the-distance-is-apples-best-super-bowl-halftime-show-teaser-yet?utm_source=rss" target="_blank" class="news-title">Jay-Z's 'The Distance' is Apple's best Super Bowl Halftime Show teaser yet</a>
+        <span class="news-title-th">'The Distance' ของ Jay-Z คือทีเซอร์การแสดงพักครึ่ง Super Bowl ที่ดีที่สุดของ Apple</span>
+        <span class="news-meta">22 Dec 02:07 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/hackers-extorting-apple-threaten-mass-leaks-if-they-arent-paid?utm_source=rss" target="_blank" class="news-title">Hackers extorting Apple, threaten mass leaks if they aren't paid</a>
+        <span class="news-title-th">แฮกเกอร์ขู่กรรโชก Apple ขู่ปล่อยข้อมูลหลุดครั้งใหญ่หากไม่จ่ายเงิน</span>
+        <span class="news-meta">22 Dec 01:59 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/latest-apple-os-patches-fixes-flaw-actively-being-exploited-by-hackers?utm_source=rss" target="_blank" class="news-title">Latest Apple OS patches fixes flaw actively being exploited by hackers</a>
+        <span class="news-title-th">แพตช์ระบบปฏิบัติการล่าสุดของ Apple แก้ไขช่องโหว่ที่กำลังถูกแฮกเกอร์โจมตี</span>
+        <span class="news-meta">22 Dec 01:21 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/how-to-hide-the-mac-menu-bar-icon-apple-wont-let-you-turn-off?utm_source=rss" target="_blank" class="news-title">How to hide the Mac menu bar icon Apple won't let you turn off</a>
+        <span class="news-title-th">วิธีซ่อนไอคอนแถบเมนู Mac ที่ Apple ไม่อนุญาตให้คุณปิด</span>
+        <span class="news-meta">21 Dec 16:53 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/22/terramaster-d4-320u-review-space-efficient-storage-for-racks?utm_source=rss" target="_blank" class="news-title">Terramaster D4-320U review: Space-efficient storage for racks</a>
+        <span class="news-title-th">รีวิว Terramaster D4-320U: พื้นที่จัดเก็บข้อมูลประหยัดพื้นที่สำหรับชั้นวาง</span>
+        <span class="news-meta">22 Dec 01:40 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/21/nvidia-ceo-jensen-huang-apologizes-again-promises-oversight-again?utm_source=rss" target="_blank" class="news-title">Nvidia CEO Jensen Huang apologizes again & promises oversight, again</a>
+        <span class="news-title-th">CEO ของ Nvidia Jensen Huang ขอโทษอีกครั้งและสัญญาว่าจะดูแลอย่างเข้มงวดอีกครั้ง</span>
+        <span class="news-meta">21 Dec 10:57 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/21/there-is-a-way-to-run-powerpc-software-on-apple-silicon?utm_source=rss" target="_blank" class="news-title">There is a way to run PowerPC software on Apple Silicon</a>
+        <span class="news-title-th">มีวิธีรันซอฟต์แวร์ PowerPC บน Apple Silicon</span>
+        <span class="news-meta">22 Dec 08:43 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/21/apple-openais-trade-secret-countersuit-discovery-demands-are-out-of-bounds?utm_source=rss" target="_blank" class="news-title">Apple: OpenAI's trade secret countersuit discovery demands are out of bounds</a>
+        <span class="news-title-th">Apple: ข้อเรียกร้องการค้นหาข้อมูลในคดีฟ้องร้องความลับทางการค้าของ OpenAI นั้นเกินขอบเขต</span>
+        <span class="news-meta">21 Dec 10:18 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/21/grab-apples-m4-ipad-air-for-569-180-off-for-48-hours?utm_source=rss" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Grab Apple's M4 iPad Air for $569 ($180 off) for 24 more hours</a>
+        <span class="news-title-th">เป็นเจ้าของ M4 iPad Air ของ Apple ในราคา 569 ดอลลาร์ (ลด 180 ดอลลาร์) อีก 24 ชั่วโมงเท่านั้น</span>
+        <span class="news-meta">22 Dec 05:00 ET</span>
+      </div>
+      <div class="news-item">
+        <a href="https://appleinsider.com/articles/26/12/21/mac-os-x-101-can-run-on-an-ipod-nano-if-you-try-hard-enough?utm_source=rss" target="_blank" class="news-title">Mac OS X 10.1 can run on an iPod Nano, if you try hard enough</a>
+        <span class="news-title-th">Mac OS X 10.1 สามารถรันบน iPod Nano ได้ หากคุณพยายามมากพอ</span>
+        <span class="news-meta">21 Dec 08:47 ET</span>
+      </div></div>  </div>  <div>    <div class="sec-title">🇹🇭 TH News Latest      <span style="font-size:10px;color:var(--t3);font-weight:400;">iMod · iPhone iOS Thailand · Spin9 · iPhonemod</span>    </div>    <p style="font-size:11px;color:var(--t3);margin-bottom:8px;line-height:1.5;">      ข่าว Apple ภาษาไทย — ดูว่า TH media cover อะไรแล้วบ้าง ก่อนทำ script    </p>    <p class="src-label">iMod</p><div class="news-list">
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/apple-tests-reversing-order-photos-library.html" target="_blank" class="news-title">Apple ทดสอบ ลำดับการแสดงผลรูปภาพ ในแอป Photos เอาภาพล่าสุดมาไว้ด้านบน</a>
+        
+        <span class="news-meta">22 Dec 14:49 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/apple-appears-ended-ios-26-security-updates-iphone.html" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">Apple ส่อแวว ยุติอัปเดตความปลอดภัย iOS 26 สำหรับ iPhone แล้ว</a>
+        
+        <span class="news-meta">22 Dec 14:32 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/samsung-exynos-2700-galaxy-s27-details.html" target="_blank" class="news-title">Samsung เผยรายละเอียด Exynos 2700 ชิป 2 นาโนเมตรรุ่นใหม่ คาดใช้ใน Galaxy S27</a>
+        
+        <span class="news-meta">22 Dec 10:50 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/google-android-auto-video-apps-supported-cars.html" target="_blank" class="news-title">Google เผยรายชื่อแบรนด์รถยนต์ ที่รองรับแอปวิดีโอบน Android Auto</a>
+        
+        <span class="news-meta">22 Dec 10:14 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/hardware-and-software-reasons-photographers-choose-iphone-over.html" target="_blank" class="news-title" style="color:#ff9800;font-weight:700;">CNET เผย ช่างภาพเลือกใช้ iPhone มากกว่า Android เหตุผลไม่ใช่แค่สเปกกล้องอย่างเดียว</a>
+        
+        <span class="news-meta">22 Dec 09:45 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/meta-launches-muse-network-ai-agents-collaboration.html" target="_blank" class="news-title">Meta เปิดตัว Muse Network ให้ AI ประจำตัวของผู้ใช้ทำงานร่วมกันได้</a>
+        
+        <span class="news-meta">22 Dec 09:21 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/jensen-huang-nvidia-apologizes-promises-oversight.html" target="_blank" class="news-title">Jensen Huang ซีอีโอ Nvidia ส่งบันทึกขอโทษอีกครั้ง พร้อมสัญญาเพิ่มการตรวจสอบฝ่ายบริหาร</a>
+        
+        <span class="news-meta">22 Dec 09:14 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/google-deepmind-ai-employee-resigns-frontier-pacing.html" target="_blank" class="news-title">หัวหน้าทีมวิจัย Google DeepMind ลาออก กังวล AI พัฒนาเร็วเกินควบคุม</a>
+        
+        <span class="news-meta">22 Dec 08:26 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/spacex-recovers-super-heavy-booster-flight-16.html" target="_blank" class="news-title">SpaceX กู้คืนบูสเตอร์ Super Heavy สำเร็จในภารกิจทดสอบ Starship Flight 16</a>
+        
+        <span class="news-meta">22 Dec 07:16 ICT</span>
+      </div>
+      <div class="news-item">
+        <a href="https://www.iphonemod.net/ftc-files-lawsuit-against-roblox-child-safety.html" target="_blank" class="news-title">FTC ยื่นฟ้อง Roblox อ้างโฆษณาฟีเจอร์ความปลอดภัยเกินจริง เพื่อดึงดูดเด็กและผู้ปกครอง</a>
+        
+        <span class="news-meta">22 Dec 06:49 ICT</span>
+      </div></div>  </div></div>
+
+<div class="sec">  <div class="sec-title">⚡ Competitor Topics (72h) + มุมที่เราทำได้    <span style="font-size:10px; color:var(--blue);">อย่า copy — ทำต่างมุม</span></div>  <p style="color:var(--t3);font-size:13px;">ยังไม่มีข้อมูล</p></div>
+
+<div class="sec">  <div class="sec-title">🔍 Per-Channel Deep Dive — TikTok <span style="font-size:10px;color:var(--t3);font-weight:400;">7 วันล่าสุด · เรียงจากใหม่สุด → เก่าสุด</span></div>  <p style="font-size:12px; color:var(--t2); margin-bottom:1rem; line-height:1.6;">    โพสต์ TikTok คู่แข่งย้อนหลัง 7 วัน (ไม่มีข้อมูล) เรียงจากใหม่สุด → เก่าสุด<br>    <strong>ใช้ทำอะไร:</strong> ดู pattern ของ title/hook · ตรวจ duration ที่ viral ·     วิเคราะห์ว่าช่องกำลัง pivot ไปทำ topic อะไร · เปรียบ views โพสต์เก่า vs ใหม่<br>    🔥 = viral (ผ่านเกณฑ์ views ≥ 100K หรือ > 5× avg ของช่องนั้น)  </p>  <p style="color:#999; font-size:13px;">ไม่มีข้อมูล TikTok</p></div>
+
+<div class="sec"><div class="sec-title">⚠️ Errors (7)</div><div class="err-box"><div class="err-item">⚠ droidsans: Scrapers API failed 400 for tiktok:droidsans: Customer is not active</div><div class="err-item">⚠ arteereview: Scrapers API failed 400 for tiktok:arteereview: Customer is not active</div><div class="err-item">⚠ kru1d: Scrapers API failed 400 for tiktok:kru1d: Customer is not active</div><div class="err-item">⚠ peeakewit: Scrapers API failed 400 for tiktok:peeakewit: Customer is not active</div><div class="err-item">⚠ iPhoneiOSThailand: Scrapers API failed 400 for facebook:iPhoneiOSThailand: Customer is not active</div><div class="err-item">⚠ spin9.me: Scrapers API failed 400 for facebook:spin9.me: Customer is not active</div><div class="err-item">⚠ iPhonemod: Scrapers API failed 400 for facebook:iPhonemod: Customer is not active</div></div></div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const labels = [];
+  const views  = [];
+  const viral  = [];
+  const ctx = document.getElementById('chChart');
+  if (!ctx || !labels.length) return;
+  const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+  const textColor = isDark ? '#aeaeb2' : '#888888';
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: 'Avg views',
+          data: views,
+          backgroundColor: 'rgba(220,38,38,0.15)',
+          borderColor: 'rgba(220,38,38,0.75)',
+          borderWidth: 1.5,
+          borderRadius: 4,
+          yAxisID: 'y',
+        },
+        {
+          label: 'Viral count',
+          data: viral,
+          type: 'line',
+          borderColor: 'rgba(245,158,11,0.9)',
+          backgroundColor: 'rgba(245,158,11,0.1)',
+          borderWidth: 2,
+          pointRadius: 5,
+          pointBackgroundColor: 'rgba(245,158,11,0.9)',
+          fill: false,
+          yAxisID: 'y2',
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { color: textColor, font: { size: 11 }, boxWidth: 12, padding: 12 }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) {
+              const v = ctx.raw;
+              if (ctx.dataset.label === 'Avg views') {
+                if (v >= 1e6) return 'Avg: ' + (v/1e6).toFixed(1) + 'M views';
+                if (v >= 1e3) return 'Avg: ' + (v/1e3).toFixed(0) + 'K views';
+                return 'Avg: ' + v + ' views';
+              }
+              return 'Viral: ' + v;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          grid: { color: gridColor },
+          ticks: {
+            color: textColor, font: { size: 11 },
+            callback: function(v) {
+              if (v >= 1e6) return (v/1e6).toFixed(1)+'M';
+              if (v >= 1e3) return (v/1e3).toFixed(0)+'K';
+              return v;
+            }
+          }
+        },
+        y2: {
+          position: 'right',
+          grid: { display: false },
+          ticks: { color: textColor, font: { size: 11 }, stepSize: 1 },
+          title: { display: true, text: 'Viral', color: textColor, font: { size: 10 } }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { color: textColor, font: { size: 11 } }
+        }
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
